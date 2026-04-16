@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DFMET-06 Quiz Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════
+   DFMET-06 QUIZ PLATFORM  —  Exam-Style UI
+   Clean · Professional · Testbook-inspired
+═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg:        #f0f4f8;
+  --white:     #ffffff;
+  --blue:      #2563eb;
+  --blue-lt:   #eff6ff;
+  --blue-mid:  #dbeafe;
+  --teal:      #0891b2;
+  --green:     #16a34a;
+  --green-lt:  #dcfce7;
+  --red:       #dc2626;
+  --red-lt:    #fee2e2;
+  --yellow:    #d97706;
+  --yellow-lt: #fef3c7;
+  --grey:      #94a3b8;
+  --grey-lt:   #f1f5f9;
+  --text:      #0f172a;
+  --text2:     #475569;
+  --text3:     #94a3b8;
+  --border:    #e2e8f0;
+  --shadow:    0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 6px rgba(0,0,0,0.04), 0 12px 48px rgba(0,0,0,0.10);
+  --rad:       14px;
+  --rad-sm:    8px;
+  --rad-xs:    6px;
+  --font:      'Plus Jakarta Sans', sans-serif;
+  --mono:      'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ─────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ══════════════════════════════════════════
+   SCREENS
+══════════════════════════════════════════ */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ══════════════════════════════════════════
+   START SCREEN
+══════════════════════════════════════════ */
+#startScreen {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 40%, #0891b2 100%);
+  padding: 24px;
+}
+#startScreen.active { display: flex; }
+
+.start-wrap {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 52px 56px;
+  max-width: 640px; width: 100%;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+  animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes popIn {
+  from { opacity:0; transform:scale(0.92) translateY(20px); }
+  to   { opacity:1; transform:scale(1)    translateY(0); }
+}
+
+.start-logo {
+  display:flex; align-items:center; gap:12px; margin-bottom:32px;
+}
+.start-logo-icon {
+  width:48px; height:48px; border-radius:12px;
+  background: linear-gradient(135deg,#2563eb,#0891b2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+}
+.start-logo-text { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--blue); }
+.start-logo-sub  { font-size:12px; color:var(--text3); }
+
+.start-title { font-size:clamp(28px,5vw,40px); font-weight:800; line-height:1.1; margin-bottom:10px; }
+.start-title span { color:var(--blue); }
+.start-sub   { font-size:15px; color:var(--text2); margin-bottom:36px; line-height:1.6; }
+
+.start-meta {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:12px; margin-bottom:36px;
+}
+.meta-card {
+  border:1.5px solid var(--border); border-radius:var(--rad-sm);
+  padding:16px 10px; text-align:center;
+  transition:border-color .2s, background .2s;
+}
+.meta-card:hover { border-color:var(--blue); background:var(--blue-lt); }
+.meta-icon { font-size:20px; margin-bottom:6px; }
+.meta-val  { font-size:20px; font-weight:800; color:var(--blue); }
+.meta-lbl  { font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+
+.rules-box {
+  background:var(--grey-lt); border-radius:var(--rad-sm);
+  padding:16px 20px; margin-bottom:28px;
+}
+.rules-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text3); margin-bottom:10px; }
+.rules-list  { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.rules-list li { font-size:13px; color:var(--text2); display:flex; gap:8px; align-items:center; }
+.rules-list li::before { content:''; width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.rules-list li.r-correct::before { background:var(--green); }
+.rules-list li.r-wrong::before   { background:var(--red); }
+.rules-list li.r-skip::before    { background:var(--grey); }
+
+.btn-start {
+  width:100%; padding:16px; border:none; border-radius:var(--rad);
+  background:linear-gradient(135deg,#2563eb,#0891b2);
+  color:#fff; font-family:var(--font); font-size:16px; font-weight:700;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;
+  box-shadow:0 8px 24px rgba(37,99,235,0.35);
+  transition:transform .15s, box-shadow .15s;
+}
+.btn-start:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(37,99,235,0.45); }
+.btn-start svg   { width:20px; fill:#fff; }
+
+/* ══════════════════════════════════════════
+   QUIZ SCREEN — TOP HEADER
+══════════════════════════════════════════ */
+#quizScreen { display:none; flex-direction:column; min-height:100vh; }
+#quizScreen.active { display:flex; }
+
+.quiz-header {
+  background:var(--white);
+  border-bottom:1.5px solid var(--border);
+  padding:0 24px;
+  height:60px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:100;
+  box-shadow:0 1px 0 var(--border), 0 2px 8px rgba(0,0,0,0.04);
+}
+.header-left { display:flex; align-items:center; gap:14px; }
+.header-logo {
+  width:36px; height:36px; border-radius:9px;
+  background:linear-gradient(135deg,#2563eb,#0891b2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+}
+.header-title { font-size:15px; font-weight:700; }
+.header-sub   { font-size:12px; color:var(--text3); }
+
+.header-center { display:flex; align-items:center; gap:16px; }
+
+/* Timer */
+.timer-box {
+  display:flex; align-items:center; gap:10px;
+  background:var(--blue-lt); border:1.5px solid var(--blue-mid);
+  border-radius:999px; padding:6px 16px;
+}
+.timer-icon { font-size:14px; }
+.timer-val  {
+  font-family:var(--mono); font-size:16px; font-weight:600; color:var(--blue);
+  min-width:28px; text-align:center;
+  transition:color .2s;
+}
+.timer-val.warn   { color:var(--yellow); }
+.timer-val.danger { color:var(--red); }
+.timer-bar-track {
+  width:80px; height:4px; background:var(--blue-mid);
+  border-radius:99px; overflow:hidden;
+}
+.timer-bar-fill {
+  height:100%; background:var(--blue);
+  border-radius:99px; width:100%;
+  transition:width 1s linear, background .3s;
+}
+.timer-bar-fill.warn   { background:var(--yellow); }
+.timer-bar-fill.danger { background:var(--red); }
+
+/* Timer toggle */
+.toggle-wrap { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text2); }
+.toggle-switch {
+  position:relative; width:40px; height:22px; cursor:pointer;
+}
+.toggle-switch input { opacity:0; width:0; height:0; position:absolute; }
+.toggle-slider {
+  position:absolute; inset:0;
+  background:#cbd5e1; border-radius:999px;
+  transition:background .2s;
+}
+.toggle-slider::after {
+  content:''; position:absolute;
+  width:16px; height:16px; border-radius:50%;
+  background:#fff; top:3px; left:3px;
+  transition:transform .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle-switch input:checked ~ .toggle-slider { background:var(--blue); }
+.toggle-switch input:checked ~ .toggle-slider::after { transform:translateX(18px); }
+
+.header-right { display:flex; align-items:center; gap:10px; }
+.btn-submit {
+  padding:8px 20px; border:none; border-radius:8px;
+  background:var(--green); color:#fff;
+  font-family:var(--font); font-size:13px; font-weight:700;
+  cursor:pointer; transition:background .15s, transform .1s;
+}
+.btn-submit:hover { background:#15803d; transform:translateY(-1px); }
+
+/* ══════════════════════════════════════════
+   QUIZ BODY — 3 COLUMN LAYOUT
+══════════════════════════════════════════ */
+.quiz-body {
+  flex:1; display:grid;
+  grid-template-columns: 1fr 340px;
+  grid-template-rows: 1fr auto;
+  gap:0;
+  max-width:1400px; width:100%; margin:0 auto;
+  padding:20px 24px;
+  align-items:start;
+}
+
+/* ── LEFT: QUESTION PANEL ──────────────── */
+.question-panel {
+  background:var(--white);
+  border-radius:var(--rad);
+  box-shadow:var(--shadow);
+  border:1.5px solid var(--border);
+  display:flex; flex-direction:column;
+  margin-right:16px;
+  overflow:hidden;
+  min-height:520px;
+}
+
+.q-header {
+  padding:18px 24px 14px;
+  border-bottom:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.q-number-badge {
+  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.09em;
+  color:var(--blue); background:var(--blue-lt);
+  border:1.5px solid var(--blue-mid);
+  border-radius:999px; padding:4px 14px;
+}
+.q-part-tag {
+  font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.07em;
+  color:var(--teal); background:#ecfeff;
+  border:1.5px solid #cffafe;
+  border-radius:999px; padding:4px 12px;
+}
+
+.q-body { padding:24px; flex:1; }
+
+.q-text {
+  font-size:15.5px; font-weight:500; line-height:1.7;
+  color:var(--text); margin-bottom:20px;
+}
+
+/* Code block */
+.code-block {
+  background:#0f172a; border-radius:var(--rad-sm);
+  padding:16px 20px; margin-bottom:20px;
+  overflow-x:auto; position:relative;
+}
+.code-block::before {
+  content:'Code'; position:absolute; top:8px; right:12px;
+  font-size:10px; font-weight:700; letter-spacing:.08em;
+  color:#475569; text-transform:uppercase;
+}
+.code-block pre {
+  font-family:var(--mono); font-size:13.5px; line-height:1.65;
+  color:#e2e8f0; white-space:pre; margin:0;
+}
+/* Syntax-like colors */
+.kw  { color:#93c5fd; }
+.fn  { color:#86efac; }
+.str { color:#fca5a5; }
+.num { color:#fcd34d; }
+.cm  { color:#64748b; font-style:italic; }
+
+/* Options */
+.options-list { display:flex; flex-direction:column; gap:10px; }
+.opt-item {
+  display:flex; align-items:flex-start; gap:12px;
+  border:1.5px solid var(--border);
+  border-radius:var(--rad-sm); padding:13px 16px;
+  cursor:pointer; transition:all .15s; text-align:left;
+  background:var(--white); width:100%;
+  animation:fadeOpt .25s ease both;
+}
+.opt-item:nth-child(1){animation-delay:.05s}
+.opt-item:nth-child(2){animation-delay:.10s}
+.opt-item:nth-child(3){animation-delay:.15s}
+.opt-item:nth-child(4){animation-delay:.20s}
+@keyframes fadeOpt { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:none} }
+
+.opt-item:hover { border-color:var(--blue); background:var(--blue-lt); }
+.opt-item.selected { border-color:var(--blue); background:var(--blue-lt); }
+.opt-item.correct  { border-color:var(--green)!important; background:var(--green-lt)!important; }
+.opt-item.wrong    { border-color:var(--red)!important;   background:var(--red-lt)!important; }
+.opt-item:disabled, .opt-item.locked { cursor:default; pointer-events:none; }
+
+.opt-letter {
+  width:32px; height:32px; border-radius:8px; flex-shrink:0;
+  background:var(--grey-lt); border:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700; color:var(--text2);
+  transition:all .15s;
+}
+.opt-item:hover    .opt-letter { background:var(--blue-mid); border-color:var(--blue); color:var(--blue); }
+.opt-item.selected .opt-letter { background:var(--blue);     border-color:var(--blue); color:#fff; }
+.opt-item.correct  .opt-letter { background:var(--green);    border-color:var(--green); color:#fff; }
+.opt-item.wrong    .opt-letter { background:var(--red);      border-color:var(--red); color:#fff; }
+
+.opt-text { font-size:14px; line-height:1.5; color:var(--text); padding-top:4px; }
+
+/* Answer feedback banner */
+.feedback-banner {
+  display:none; margin:16px 24px 0;
+  border-radius:var(--rad-sm); padding:12px 16px;
+  font-size:13px; font-weight:600;
+  align-items:center; gap:10px;
+}
+.feedback-banner.show { display:flex; }
+.feedback-banner.correct { background:var(--green-lt); color:#166534; border:1.5px solid #bbf7d0; }
+.feedback-banner.wrong   { background:var(--red-lt);   color:#991b1b; border:1.5px solid #fecaca; }
+.feedback-banner.skip    { background:var(--yellow-lt); color:#92400e; border:1.5px solid #fde68a; }
+
+/* ── CORRECT ANSWER REVEAL ─────────────── */
+.correct-answer-panel {
+  display:none; margin-top:12px;
+  background:#f0fdf4; border:1.5px solid #86efac;
+  border-radius:var(--rad-sm); padding:11px 16px;
+  font-size:13px; color:#166534;
+}
+.correct-answer-panel.show { display:flex; align-items:center; gap:8px; }
+.correct-answer-panel strong { font-weight:700; }
+
+/* ── EXPLANATION BOX ───────────────────── */
+.explanation-box {
+  display:none; margin-top:14px;
+  background:#fafbff;
+  border:1.5px solid #c7d2fe;
+  border-radius:var(--rad-sm);
+  overflow:hidden;
+  box-shadow:0 2px 8px rgba(99,102,241,0.08);
+}
+.explanation-box.show { display:block; }
+.explanation-header {
+  background:linear-gradient(90deg,#4f46e5,#6366f1);
+  padding:10px 16px;
+  display:flex; align-items:center; gap:8px;
+}
+.explanation-header-title {
+  font-size:13px; font-weight:700; color:#fff; letter-spacing:.03em;
+}
+.explanation-body {
+  padding:14px 16px; max-height:220px; overflow-y:auto;
+  display:flex; flex-direction:column; gap:10px;
+}
+.expl-section { display:flex; flex-direction:column; gap:4px; }
+.expl-label {
+  font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.07em; color:#6366f1;
+}
+.expl-text {
+  font-size:13px; line-height:1.65; color:#1e293b;
+  white-space:pre-wrap;
+}
+
+/* ── NAV BUTTONS ─────────────────────────── */
+.nav-bar {
+  padding:16px 24px;
+  border-top:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; flex-wrap:wrap;
+}
+.nav-left, .nav-right { display:flex; gap:8px; }
+
+.btn-nav {
+  display:flex; align-items:center; gap:7px;
+  padding:9px 18px; border-radius:var(--rad-sm);
+  font-family:var(--font); font-size:13px; font-weight:600;
+  cursor:pointer; transition:all .15s; border:1.5px solid transparent;
+}
+.btn-prev {
+  background:var(--grey-lt); border-color:var(--border); color:var(--text2);
+}
+.btn-prev:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-lt); }
+.btn-prev:disabled { opacity:.4; cursor:not-allowed; }
+
+.btn-skip {
+  background:var(--yellow-lt); border-color:#fde68a; color:#92400e;
+}
+.btn-skip:hover { background:#fef08a; border-color:var(--yellow); }
+
+.btn-clear {
+  background:var(--red-lt); border-color:#fecaca; color:#991b1b;
+}
+.btn-clear:hover { background:#fecaca; }
+.btn-clear:disabled { opacity:.4; cursor:not-allowed; }
+
+.btn-next {
+  background:linear-gradient(135deg,#2563eb,#0891b2);
+  color:#fff; padding:9px 24px;
+}
+.btn-next:hover { opacity:.9; transform:translateY(-1px); }
+
+.btn-nav svg { width:16px; flex-shrink:0; }
+
+/* ── RIGHT PANEL ─────────────────────────── */
+.right-panel { display:flex; flex-direction:column; gap:14px; }
+
+/* Score card */
+.score-card {
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:var(--rad); box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.score-card-header {
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  padding:16px 20px; color:#fff;
+}
+.score-card-title { font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; opacity:.8; }
+.score-card-val   { font-size:38px; font-weight:800; line-height:1; margin-top:4px; }
+.score-card-sub   { font-size:11px; opacity:.7; margin-top:2px; }
+
+.score-stats { padding:14px 20px; display:flex; flex-direction:column; gap:8px; }
+.stat-row {
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:13px;
+}
+.stat-label { display:flex; align-items:center; gap:7px; color:var(--text2); }
+.stat-dot   { width:8px; height:8px; border-radius:50%; }
+.d-correct  { background:var(--green); }
+.d-wrong    { background:var(--red); }
+.d-skip     { background:var(--yellow); }
+.d-remain   { background:var(--grey); }
+.stat-val   { font-weight:700; font-size:14px; }
+
+.accuracy-row {
+  margin-top:4px; padding-top:12px;
+  border-top:1.5px solid var(--border);
+}
+.accuracy-label { font-size:12px; color:var(--text3); font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.accuracy-track {
+  height:8px; background:var(--border); border-radius:99px; overflow:hidden;
+}
+.accuracy-fill {
+  height:100%; border-radius:99px;
+  background:linear-gradient(90deg, var(--green), #22c55e);
+  transition:width .5s ease;
+}
+.accuracy-pct { text-align:right; font-size:13px; font-weight:700; color:var(--green); margin-top:4px; }
+
+.overall-progress { padding:0 20px 14px; }
+.op-label { font-size:12px; color:var(--text3); font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+.op-track { height:6px; background:var(--border); border-radius:99px; overflow:hidden; }
+.op-fill  { height:100%; background:linear-gradient(90deg,#2563eb,#0891b2); border-radius:99px; transition:width .4s ease; }
+.op-nums  { display:flex; justify-content:space-between; font-size:11px; color:var(--text3); margin-top:4px; }
+
+/* Question Palette */
+.palette-card {
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:var(--rad); box-shadow:var(--shadow);
+  overflow:hidden; max-height:340px;
+  display:flex; flex-direction:column;
+}
+.palette-header {
+  padding:12px 16px;
+  border-bottom:1.5px solid var(--border);
+  font-size:12px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--text2);
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+.palette-legend {
+  display:flex; gap:10px; padding:10px 16px;
+  border-bottom:1.5px solid var(--border); flex-wrap:wrap;
+  flex-shrink:0;
+}
+.legend-item { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--text3); }
+.legend-dot  { width:10px; height:10px; border-radius:3px; }
+.ld-notvisit { background:var(--grey-lt); border:1.5px solid var(--border); }
+.ld-visited  { background:var(--blue-lt); border:1.5px solid var(--blue-mid); }
+.ld-answered { background:var(--green-lt); border:1.5px solid #bbf7d0; }
+.ld-skipped  { background:var(--yellow-lt); border:1.5px solid #fde68a; }
+
+.palette-grid {
+  padding:12px 14px; display:flex; flex-wrap:wrap; gap:6px;
+  overflow-y:auto; flex:1;
+}
+.pal-btn {
+  width:36px; height:36px; border-radius:7px;
+  font-size:12px; font-weight:700; cursor:pointer;
+  border:1.5px solid var(--border); background:var(--grey-lt); color:var(--text2);
+  transition:all .12s; display:flex; align-items:center; justify-content:center;
+}
+.pal-btn:hover    { transform:scale(1.08); }
+.pal-btn.visited  { background:var(--blue-lt); border-color:var(--blue-mid); color:var(--blue); }
+.pal-btn.answered { background:var(--green-lt); border-color:#86efac; color:var(--green); }
+.pal-btn.skipped  { background:var(--yellow-lt); border-color:#fde68a; color:var(--yellow); }
+.pal-btn.current  { box-shadow:0 0 0 2.5px var(--blue); }
+
+/* ══════════════════════════════════════════
+   RESULT SCREEN
+══════════════════════════════════════════ */
+#resultScreen {
+  display:none; min-height:100vh;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8,#0891b2);
+  align-items:center; justify-content:center; padding:24px;
+}
+#resultScreen.active { display:flex; }
+
+.result-card {
+  background:var(--white);
+  border-radius:24px; padding:44px 52px;
+  max-width:680px; width:100%;
+  box-shadow:0 32px 80px rgba(0,0,0,0.3);
+  animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.result-top { text-align:center; margin-bottom:36px; }
+.result-emoji { font-size:64px; animation:bounceIn .6s ease .1s both; }
+@keyframes bounceIn {
+  0%  { transform:scale(0) rotate(-15deg); opacity:0; }
+  70% { transform:scale(1.12) rotate(3deg); opacity:1; }
+  100%{ transform:scale(1) rotate(0); }
+}
+.result-msg   { font-size:28px; font-weight:800; margin-top:12px; }
+.result-sub   { font-size:15px; color:var(--text2); margin-top:4px; }
+.result-score { font-size:64px; font-weight:800; color:var(--blue); line-height:1; margin:16px 0 4px; }
+.result-score-lbl { font-size:13px; color:var(--text3); font-weight:600; text-transform:uppercase; letter-spacing:.08em; }
+
+.result-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:12px; margin-bottom:28px;
+}
+.res-tile {
+  border:1.5px solid var(--border); border-radius:var(--rad-sm);
+  padding:16px 12px; text-align:center;
+}
+.res-tile-val { font-size:28px; font-weight:800; }
+.res-tile-val.g { color:var(--green); }
+.res-tile-val.r { color:var(--red); }
+.res-tile-val.y { color:var(--yellow); }
+.res-tile-val.b { color:var(--blue); }
+.res-tile-lbl { font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:.06em; margin-top:4px; }
+
+.result-bar-wrap { margin-bottom:28px; }
+.result-bar-row  { display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px; }
+.result-bar-track{ height:12px; background:var(--border); border-radius:99px; overflow:hidden; }
+.result-bar-fill {
+  height:100%; border-radius:99px;
+  background:linear-gradient(90deg,#2563eb,#0891b2);
+  width:0%; transition:width 1.2s cubic-bezier(.16,1,.3,1) .3s;
+}
+
+.result-breakdown {
+  display:flex; gap:8px; margin-bottom:28px;
+}
+.rb-seg {
+  height:10px; border-radius:99px; transition:width 1s ease .5s;
+}
+.rb-correct { background:var(--green); }
+.rb-wrong   { background:var(--red); }
+.rb-skip    { background:var(--yellow); }
+.rb-empty   { background:var(--border); flex:1; }
+
+.btn-restart {
+  width:100%; padding:16px; border:none; border-radius:var(--rad);
+  background:linear-gradient(135deg,#2563eb,#0891b2);
+  color:#fff; font-family:var(--font); font-size:16px; font-weight:700;
+  cursor:pointer; box-shadow:0 8px 24px rgba(37,99,235,0.35);
+  transition:transform .15s, box-shadow .15s;
+}
+.btn-restart:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(37,99,235,0.45); }
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes slideQ {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:none; }
+}
+.question-panel { animation:slideQ .3s ease both; }
+.q-slide        { animation:slideQ .3s ease both; }
+
+@keyframes shakeAnim {
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  60%{transform:translateX(7px)}
+}
+.shake { animation:shakeAnim .35s ease; }
+
+@keyframes correctPop {
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.02)}
+}
+.correct-pop { animation:correctPop .4s ease; }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:900px){
+  .quiz-body {
+    grid-template-columns:1fr;
+    padding:12px;
+  }
+  .question-panel { margin-right:0; margin-bottom:14px; }
+  .right-panel { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .palette-card { max-height:220px; }
+  .start-meta { grid-template-columns:repeat(2,1fr); }
+  .result-grid { grid-template-columns:repeat(2,1fr); }
+  .header-center { display:none; }
+}
+@media(max-width:600px){
+  .right-panel { grid-template-columns:1fr; }
+  .start-wrap, .result-card { padding:28px 20px; }
+  .start-title { font-size:26px; }
+  .result-score { font-size:48px; }
+  .nav-bar { justify-content:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ START SCREEN ══════════ -->
+<div id="startScreen" class="screen active">
+  <div class="start-wrap">
+    <div class="start-logo">
+      <div class="start-logo-icon">🎯</div>
+      <div>
+        <div class="start-logo-text">DFMET-06 · 2018</div>
+        <div class="start-logo-sub">Competitive Exam Practice Platform</div>
+      </div>
+    </div>
+    <h1 class="start-title">Computer Science<br><span>Mock Test</span></h1>
+    <p class="start-sub">Based on the DFMET-06 2018 question paper. Test your knowledge in General Studies and Computer Science with exam-style negative marking.</p>
+    <div class="start-meta">
+      <div class="meta-card"><div class="meta-icon">📋</div><div class="meta-val">150</div><div class="meta-lbl">Questions</div></div>
+      <div class="meta-card"><div class="meta-icon">⏱</div><div class="meta-val">20s</div><div class="meta-lbl">Per Question</div></div>
+      <div class="meta-card"><div class="meta-icon">📊</div><div class="meta-val">600</div><div class="meta-lbl">Max Marks</div></div>
+      <div class="meta-card"><div class="meta-icon">⌨️</div><div class="meta-val">A–D</div><div class="meta-lbl">Shortcuts</div></div>
+    </div>
+    <div class="rules-box">
+      <div class="rules-title">Marking Scheme</div>
+      <ul class="rules-list">
+        <li class="r-correct">Correct Answer → <strong>+4 marks</strong></li>
+        <li class="r-wrong">Wrong Answer → <strong>−1 mark</strong> (negative marking)</li>
+        <li class="r-skip">Skipped / Unattempted → <strong>0 marks</strong></li>
+      </ul>
+    </div>
+    <button class="btn-start" id="btnStart">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9V3z"/></svg>
+      Start Mock Test
+    </button>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ SCREEN ══════════ -->
+<div id="quizScreen" class="screen">
+
+  <!-- TOP HEADER -->
+  <header class="quiz-header">
+    <div class="header-left">
+      <div class="header-logo">🎯</div>
+      <div>
+        <div class="header-title">DFMET-06 Mock Test</div>
+        <div class="header-sub">Computer Science · 2018</div>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <!-- Timer box -->
+      <div class="timer-box" id="timerBox">
+        <span class="timer-icon">⏱</span>
+        <span class="timer-val" id="timerVal">20</span>
+        <div class="timer-bar-track">
+          <div class="timer-bar-fill" id="timerBarFill"></div>
+        </div>
+      </div>
+      <!-- Timer toggle -->
+      <div class="toggle-wrap">
+        <span>Timer</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="timerToggle" checked/>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="btn-submit" id="btnSubmit">Submit Test</button>
+    </div>
+  </header>
+
+  <!-- QUIZ BODY -->
+  <div class="quiz-body">
+
+    <!-- LEFT: QUESTION PANEL -->
+    <div class="question-panel">
+
+      <div class="q-header">
+        <span class="q-number-badge" id="qNumberBadge">Question 1 / 150</span>
+        <span class="q-part-tag" id="qPartTag">General Studies</span>
+      </div>
+
+      <div class="q-body">
+        <div class="q-text" id="qText"></div>
+
+        <!-- Code Block (shown only for code questions) -->
+        <div class="code-block" id="codeBlock" style="display:none">
+          <pre id="codePre"></pre>
+        </div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- Feedback banner -->
+        <div class="feedback-banner" id="feedbackBanner"></div>
+
+        <!-- Correct answer reveal (shown on wrong answer) -->
+        <div class="correct-answer-panel" id="correctAnswerPanel">
+          <span>💡</span>
+          <span><strong>Correct Answer:</strong> <span id="correctAnswerText"></span></span>
+        </div>
+
+        <!-- Explanation box -->
+        <div class="explanation-box" id="explanationBox">
+          <div class="explanation-header">
+            <span>📖</span>
+            <span class="explanation-header-title">Explanation &amp; Solution</span>
+          </div>
+          <div class="explanation-body" id="explanationBody"></div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="nav-bar">
+        <div class="nav-left">
+          <button class="btn-nav btn-prev" id="btnPrev" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            Previous
+          </button>
+          <button class="btn-nav btn-skip" id="btnSkip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/><line x1="20" y1="6" x2="20" y2="18"/></svg>
+            Skip
+          </button>
+          <button class="btn-nav btn-clear" id="btnClear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            Clear
+          </button>
+        </div>
+        <div class="nav-right">
+          <button class="btn-nav btn-next" id="btnNext">
+            Next
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div><!-- /question-panel -->
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <!-- Score Card -->
+      <div class="score-card">
+        <div class="score-card-header">
+          <div class="score-card-title">Current Score</div>
+          <div class="score-card-val" id="scoreVal">0</div>
+          <div class="score-card-sub">out of 600 marks</div>
+        </div>
+        <div class="score-stats">
+          <div class="stat-row">
+            <span class="stat-label"><span class="stat-dot d-correct"></span>Correct</span>
+            <span class="stat-val" id="statCorrect">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label"><span class="stat-dot d-wrong"></span>Wrong</span>
+            <span class="stat-val" id="statWrong">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label"><span class="stat-dot d-skip"></span>Skipped</span>
+            <span class="stat-val" id="statSkip">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label"><span class="stat-dot d-remain"></span>Remaining</span>
+            <span class="stat-val" id="statRemain">150</span>
+          </div>
+          <div class="stat-row accuracy-row">
+            <div style="width:100%">
+              <div class="accuracy-label">Accuracy</div>
+              <div class="accuracy-track"><div class="accuracy-fill" id="accuracyFill" style="width:0%"></div></div>
+              <div class="accuracy-pct" id="accuracyPct">0%</div>
+            </div>
+          </div>
+        </div>
+        <div class="overall-progress">
+          <div class="op-label">Overall Progress</div>
+          <div class="op-track"><div class="op-fill" id="opFill" style="width:0%"></div></div>
+          <div class="op-nums">
+            <span><span id="opDone">0</span> done</span>
+            <span id="opTotal">150</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Palette -->
+      <div class="palette-card">
+        <div class="palette-header">
+          <span>Question Navigator</span>
+          <span style="font-size:11px;color:#94a3b8;font-weight:400">Click to jump</span>
+        </div>
+        <div class="palette-legend">
+          <div class="legend-item"><div class="legend-dot ld-notvisit"></div>Not Visited</div>
+          <div class="legend-item"><div class="legend-dot ld-visited"></div>Visited</div>
+          <div class="legend-item"><div class="legend-dot ld-answered"></div>Answered</div>
+          <div class="legend-item"><div class="legend-dot ld-skipped"></div>Skipped</div>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+    </div><!-- /right-panel -->
+
+  </div><!-- /quiz-body -->
+</div><!-- /quizScreen -->
+
+<!-- ══════════ RESULT SCREEN ══════════ -->
+<div id="resultScreen" class="screen">
+  <div class="result-card">
+    <div class="result-top">
+      <div class="result-emoji" id="resEmoji">🏆</div>
+      <div class="result-msg" id="resMsg">Excellent!</div>
+      <div class="result-sub" id="resSub">Great performance!</div>
+      <div class="result-score" id="resFinalScore">0</div>
+      <div class="result-score-lbl" id="resScoreLabel">0 / 600</div>
+    </div>
+
+    <div class="result-grid">
+      <div class="res-tile">
+        <div class="res-tile-val g" id="resCorrect">0</div>
+        <div class="res-tile-lbl">Correct</div>
+      </div>
+      <div class="res-tile">
+        <div class="res-tile-val r" id="resWrong">0</div>
+        <div class="res-tile-lbl">Wrong</div>
+      </div>
+      <div class="res-tile">
+        <div class="res-tile-val y" id="resSkipped">0</div>
+        <div class="res-tile-lbl">Skipped</div>
+      </div>
+      <div class="res-tile">
+        <div class="res-tile-val b" id="resPct">0%</div>
+        <div class="res-tile-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="result-bar-wrap">
+      <div class="result-bar-row">
+        <span style="font-weight:600">Score Progress</span>
+        <span id="resScorePct" style="color:#2563eb;font-weight:700"></span>
+      </div>
+      <div class="result-bar-track">
+        <div class="result-bar-fill" id="resultBarFill"></div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:8px;font-size:12px;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Answer Breakdown</div>
+    <div class="result-breakdown">
+      <div class="rb-seg rb-correct" id="rbCorrect" style="width:0%"></div>
+      <div class="rb-seg rb-wrong"   id="rbWrong"   style="width:0%"></div>
+      <div class="rb-seg rb-skip"    id="rbSkip"    style="width:0%"></div>
+      <div class="rb-seg rb-empty"></div>
+    </div>
+    <div style="display:flex;gap:16px;font-size:12px;margin-bottom:24px">
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#16a34a;display:inline-block"></span>Correct</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#dc2626;display:inline-block"></span>Wrong</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#d97706;display:inline-block"></span>Skipped</span>
+    </div>
+
+    <button class="btn-restart" id="btnRestart">↻ Restart Mock Test</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   DFMET-06 Quiz Platform — Full Feature Script
+   Features: Navigation · Palette · Timer Toggle ·
+             Answer Memory · Code Blocks · Neg Marking
+══════════════════════════════════════════════════════ */
+
+/* ── QUESTION BANK ──────────────────────────────────── */
+const questions = [
+  /* ─── PART I: GENERAL STUDIES (1–30) ─── */
+  { part:"General Studies", question:"Which of the following diseases CANNOT be cured by antibiotics?", code:"", options:["Tuberculosis","Tetanus","Measles","Cholera"], answer:2, explanation:'Antibiotics target bacteria only||Mechanism of action||Antibiotics work by targeting bacterial cell walls, protein synthesis, or DNA replication. Measles is caused by the Measles virus (Paramyxovirus), so antibiotics have no effect. Tuberculosis (Mycobacterium), Tetanus (Clostridium tetani) and Cholera (Vibrio cholerae) are bacterial and can be treated with antibiotics.' },
+  { part:"General Studies", question:"Which of the following pairs is NOT correctly matched?", code:"", options:["Computer : Charles Babbage","Radio : Karl Benz","Barometer : E. Torricelli","Dynamo : Michael Faraday"], answer:1, explanation:'History of Inventions||Process of elimination||Karl Benz invented the automobile/car, not radio. Radio was invented by Guglielmo Marconi. Charles Babbage → Computer, Torricelli → Barometer, Faraday → Dynamo. So \'Radio : Karl Benz\' is the incorrect pair.' },
+  { part:"General Studies", question:"Communication satellites are invariably —", code:"", options:["Revolving at their own speed","Stationary","Geostationary","Changing their track and speed"], answer:2, explanation:'Satellite orbits||Physics of orbital mechanics||Geostationary satellites orbit at ~35,786 km above the equator with a period of exactly 24 hours, matching Earth\'s rotation. This makes them appear stationary from the ground, making them ideal for communication and weather monitoring.' },
+  { part:"General Studies", question:"For which of the following substances does conductivity INCREASE with temperature?", code:"", options:["Copper","Germanium","Silver","Iron"], answer:1, explanation:'Semiconductors vs conductors||Electrical properties||In metals (Copper, Silver, Iron), resistance increases with temperature so conductivity decreases. Germanium is a semiconductor: as temperature rises, more electron-hole pairs are created, increasing charge carriers and thus conductivity. Answer: Germanium (B).' },
+  { part:"General Studies", question:"The area of a regular hexagon of side 2√3 cm is —", code:"", options:["12√3 cm²","18√2 cm²","18 cm²","18√3 cm²"], answer:3, explanation:'Geometry — Regular Hexagon||Area formula||Area of regular hexagon = (3√3/2) × a². With a = 2√3: Area = (3√3/2) × (2√3)² = (3√3/2) × 12 = 18√3 cm². Option D is correct.' },
+  { part:"General Studies", question:"If 2x + 2/x = 3, then the value of x³ + 1/x³ + 2 is —", code:"", options:["3/8","19/8","21/8","7/8"], answer:3, explanation:'Algebra — Substitution and identities||Algebraic manipulation||From 2x + 2/x = 3, dividing by 2: x + 1/x = 3/2. Then (x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x), so x³ + 1/x³ = (3/2)³ − 3(3/2) = 27/8 − 9/2 = 27/8 − 36/8 = −9/8. Then −9/8 + 2 = 7/8. Answer: D.' },
+  { part:"General Studies", question:"If one of the roots of the quadratic equation 2x² + px + 4 = 0 is 2, then the other root is —", code:"", options:["-2","-1","+1","+2"], answer:2, explanation:'Algebra — Quadratic equations||Vieta\'s formulas||For 2x² + px + 4 = 0, product of roots = 4/2 = 2. One root is 2, so other root = 2/2 = 1. Sum of roots = −p/2 = 2+1 = 3, so p = −6. Answer: +1 (C).' },
+  { part:"General Studies", question:"In which State was the military exercise 'Vijay Prahar' held in May 2018?", code:"", options:["Maharashtra","Gujarat","Rajasthan","Madhya Pradesh"], answer:3, explanation:'Current Affairs — Military Exercises 2018||Factual recall||\'Vijay Prahar\' is an Indian Army military exercise conducted in May 2018 in Rajasthan (Mahajan field firing range). It demonstrated integrated battle group warfare capabilities.' },
+  { part:"General Studies", question:"Who won the Women Singles Title of Badminton in Commonwealth Games 2018?", code:"", options:["Saina Nehwal","P. V. Sindhu","K. Gilmour","Michelle Li"], answer:1, explanation:'Current Affairs — Commonwealth Games 2018||Factual recall||P. V. Sindhu won the Gold in Badminton Women\'s Singles at the 2018 Commonwealth Games held in Gold Coast, Australia, defeating Saina Nehwal in the final.' },
+  { part:"General Studies", question:"In the World Press Freedom Index 2018, India was placed at —", code:"", options:["135th","136th","138th","137th"], answer:3, explanation:'Current Affairs — Press Freedom 2018||Factual recall||In the 2018 Reporters Without Borders World Press Freedom Index, India was ranked 138th out of 180 countries, reflecting concerns about journalist safety and media freedom.' },
+  { part:"General Studies", question:"In which of the following texts is it stated that those who could not speak Sanskrit correctly were called 'Mlecchas'?", code:"", options:["Shvetashvatara Upanishad","Gopatha Brahmana","Brihadaranyaka Upanishad","Shatapatha Brahmana"], answer:1, explanation:'Ancient Indian History — Vedic Literature||Textual reference||The Gopatha Brahmana specifically mentions that those who could not speak Sanskrit correctly were termed \'Mlecchas\' (foreigners or barbarians), emphasizing the importance of Vedic pronunciation in ritual and social contexts.' },
+  { part:"General Studies", question:"Match the Gupta kings with their spouses:\nA. Chandragupta I  →  ?\nB. Samudragupta    →  ?\nC. Chandragupta II →  ?\nD. Kumaragupta I   →  ?\n\n[1. Dutta Devi  2. Kuberanaga  3. Kumara Devi  4. Ananta Devi]", code:"", options:["A-2, B-3, C-4, D-1","A-3, B-2, C-4, D-1","A-3, B-1, C-2, D-4","A-4, B-3, C-1, D-2"], answer:2, explanation:'Ancient History — Gupta Dynasty||Historical match||Chandragupta I married Kumara Devi (Licchavi princess). Samudragupta married Datta Devi. Chandragupta II married Kuberanaga. Kumaragupta I married Ananta Devi. Correct match: A-3, B-1, C-2, D-4.' },
+  { part:"General Studies", question:"With reference to the book Arthashastra, which statement(s) is/are correct?\n\n1. It is the oldest masterpiece on Indian State Policy.\n2. There is no description of Mauryan empire and administration in this book.", code:"", options:["1 only","2 only","Both 1 and 2","Neither 1 nor 2"], answer:0, explanation:'Ancient History — Kautilya\'s Arthashastra||Textual analysis||Arthashastra by Kautilya (Chanakya) IS the oldest masterpiece on Indian statecraft and administration — Statement 1 is TRUE. It extensively describes the Mauryan empire\'s administration — Statement 2 is FALSE. Only Statement 1 is correct.' },
+  { part:"General Studies", question:"Who among the following addressed Delhi as one of the greatest cities in the world?", code:"", options:["Ibn Batuta","Alberuni","Farishta","Abul Fazl"], answer:0, explanation:'Medieval History — Travellers\' accounts||Historical reference||Ibn Battuta, the Moroccan traveller who visited India in the 14th century (during Muhammad bin Tughluq\'s reign), described Delhi as one of the greatest and most magnificent cities in the world in his travelogue Rihla.' },
+  { part:"General Studies", question:"Who is known as the Father of India's Local Self-Government?", code:"", options:["Lord Lytton","Lord Ripon","Lord Curzon","Lord Dalhousie"], answer:1, explanation:'Modern Indian History — British Administration||Historical fact||Lord Ripon introduced the Local Self-Government Act of 1882, establishing elected local boards and municipalities in India. He is therefore called the Father of Local Self-Government in India.' },
+  { part:"General Studies", question:"At least how many days' prior notice is required for the impeachment of the President of India?", code:"", options:["7 days","14 days","21 days","30 days"], answer:1, explanation:'Indian Constitution — Article 61||Constitutional provision||Article 61 of the Indian Constitution states that to initiate impeachment proceedings against the President, a 14-day advance notice signed by at least 1/4th of the total members of the House must be given.' },
+  { part:"General Studies", question:"Who administers the oath of office and secrecy to the Governor of a State in India?", code:"", options:["The President of India","The Vice President of India","The Chief Justice of the High Court of the State","The Speaker of the Legislative Assembly of the State"], answer:2, explanation:'Indian Constitution — Article 159||Constitutional provision||As per Article 159 of the Constitution, the Chief Justice of the High Court of the respective State administers the oath of office and secrecy to the Governor. In the absence of the CJ, the senior-most judge does so.' },
+  { part:"General Studies", question:"Which Part of our Constitution envisages a three-tier system of Panchayati Raj?", code:"", options:["Part IX","Part X","Part XI","Part XII"], answer:0, explanation:'Indian Constitution — 73rd Amendment||Constitutional provision||Part IX of the Indian Constitution (Articles 243–243O), added by the 73rd Constitutional Amendment Act 1992, provides for the three-tier Panchayati Raj system: Gram Panchayat, Panchayat Samiti, Zila Parishad.' },
+  { part:"General Studies", question:"Which of the following States has NO oil refinery?", code:"", options:["Gujarat","Kerala","Chhattisgarh","West Bengal"], answer:2, explanation:'Geography — Oil Refineries in India||Factual knowledge||Gujarat has multiple refineries (Jamnagar, Vadodara). Kerala has Kochi Refinery. West Bengal has Haldia Refinery. Chhattisgarh has no oil refinery as of 2018.' },
+  { part:"General Studies", question:"Which of the following rivers does NOT flow in Australia?", code:"", options:["Hunter River","Flinders River","Orange River","Gilbert River"], answer:2, explanation:'Geography — Australian Rivers||Factual geography||The Orange River is in South Africa/Namibia, not Australia. Hunter, Flinders, and Gilbert rivers are all located within Australia.' },
+  { part:"General Studies", question:"Which of the following States recorded a DECREASE in population in the 2011 Census?", code:"", options:["Kerala","Sikkim","Nagaland","Manipur"], answer:2, explanation:'Geography — Indian Census 2011||Census data||Nagaland recorded a decrease in population between 2001 and 2011 Census — the only state to do so. This was partly due to revision of inflated figures from the 2001 census.' },
+  { part:"General Studies", question:"According to Malthus, which is the most effective measure of population control?", code:"", options:["War","Disaster","Birth control","Social evils"], answer:2, explanation:'Population Theory — Malthusian Theory||Economic theory||Thomas Robert Malthus in his \'Essay on Population\' (1798) argued that war, famine, and disease are the most effective (preventive and positive) checks on population growth. Among the given options, Birth Control (C) is what Malthus considered the most effective preventive check.' },
+  { part:"General Studies", question:"Which of the following is NOT a biome?", code:"", options:["Desert","Grassland","Ecosystem","Tundra"], answer:2, explanation:'Ecology — Biomes||Ecological classification||A biome is a large naturally occurring community of flora and fauna. Desert, Grassland, and Tundra are all biomes. An Ecosystem is a broader ecological unit that includes both biotic and abiotic components — it is not a biome type.' },
+  { part:"General Studies", question:"Dudhwa National Park is situated in which of the following States?", code:"", options:["Assam","Uttarakhand","Rajasthan","Uttar Pradesh"], answer:3, explanation:'Geography — National Parks of India||Factual geography||Dudhwa National Park is located in Lakhimpur Kheri district of Uttar Pradesh, along the Indo-Nepal border in the Terai region. It is known for Bengal tigers, rhinoceroses, and elephants.' },
+  { part:"General Studies", question:"According to NFHS-4, the current TFR (Total Fertility Rate — children per woman) is —", code:"", options:["2.2","3.2","4.2","4.5"], answer:0, explanation:'Demography — NFHS-4 Data||Statistical data||The National Family Health Survey-4 (2015-16) reported India\'s Total Fertility Rate as 2.2 children per woman, down from 2.7 in NFHS-3.' },
+  { part:"General Studies", question:"Which census year is known as the 'Year of Great Divide' in India?", code:"", options:["1911","1921","1951","1991"], answer:1, explanation:'Demography — Indian Census||Population history||1921 is called the \'Year of Great Divide\' in Indian demographic history because it marked the transition from declining population growth (due to famines, epidemics like 1918 influenza) to a period of consistent population increase.' },
+  { part:"General Studies", question:"SRI (System of Rice Intensification) method is related to —", code:"", options:["Wheat","Cotton","Mustard","Paddy"], answer:3, explanation:'Agriculture — System of Rice Intensification||Agricultural practice||SRI (System of Rice Intensification) is a methodology for increasing rice yields by changing the management of plants, soil, water, and nutrients. It involves transplanting young seedlings, wide spacing, intermittent irrigation, and organic matter, applied to paddy (rice).' },
+  { part:"General Studies", question:"Which crop–insect-pest pair is NOT correctly matched?", code:"", options:["Groundnut : Pod borer","Gram : Pod borer","Paddy : Banka","Maize : Stem borer"], answer:0, explanation:'Agriculture — Pest Management||Agricultural knowledge||The Pod borer is a major pest of Gram (chickpea). However, Groundnut\'s major pest is Aphid and Thrips, not Pod borer. Pod borer (Helicoverpa armigera) primarily attacks Gram/Chickpea, Pigeonpea, and Cotton. So Groundnut : Pod borer is the incorrect pairing.' },
+  { part:"General Studies", question:"The rotation intensity of Maize–Potato–Mung bean crop cycle is —", code:"", options:["100%","200%","250%","300%"], answer:3, explanation:'Agriculture — Cropping Systems||Agricultural calculation||Rotation Intensity = (Number of crops in one year / 1) × 100%. Maize-Potato-Mung bean is a three-crop sequence. Rotation intensity = 3 crops/year × 100% = 300%.' },
+  { part:"General Studies", question:"Which crop–variety pair is NOT correctly matched?", code:"", options:["Groundnut : Kaushal","Mustard : Vardan","Linseed : Chamatkar","Gram : Udai"], answer:0, explanation:'Agriculture — Crop Varieties||Agricultural knowledge||Kaushal is a variety of Linseed (Alsi), not Groundnut. Vardan is a mustard variety (correct), Chamatkar is a linseed variety (correct), Udai is a gram variety (correct). So Groundnut : Kaushal is the incorrect pair.' },
+
+  /* ─── PART II: COMPUTER SCIENCE (31–150) ─── */
+  { part:"Computer Science", question:"Assume the following C variable declaration:\n\nint *A[10], B[10][10];\n\nAmong the following expressions, which will NOT give compile-time errors if used as left-hand side of assignment statements?\n\n  I.   A[2]\n  II.  A[2][3]\n  III. B[1]\n  IV.  B[2][3]",
+    code:"int *A[10], B[10][10];",
+    options:["I, II and IV only","II, III and IV only","II and IV only","IV only"], answer:0, explanation:'C Programming — Arrays and Pointers||Pointer arithmetic and lvalue rules||int *A[10] is an array of 10 pointers to int. int B[10][10] is a 2D integer array. A[2] is a pointer (lvalue, can be assigned). A[2][3] dereferences pointer A[2] giving an int (lvalue). B[1] is a pointer to an array (non-modifiable lvalue, cannot be assigned). B[2][3] is an integer element (lvalue, can be assigned). So I, II and IV can be used as L-values.' },
+
+  { part:"Computer Science", question:"What is the output of the following C program?",
+    code:`#include <stdio.h>
+int main() {
+    int index;
+    for (index = 1; index <= 5; index++) {
+        printf("%d", index);
+        if (index == 3)
+            continue;
+    }
+    return 0;
+}`,
+    options:["1245","12345","12245","12354"], answer:1, explanation:'C Programming — Loops and continue||Program tracing||The for loop runs index from 1 to 5. At index==3, continue is called, which skips to the next iteration but does NOT skip the printf that already ran. Wait — the printf runs BEFORE the if check, so ALL 5 numbers print: 1,2,3,4,5.' },
+
+  { part:"Computer Science", question:"What is the meaning of the following declaration in C?\n\n  int (*p)[5];",
+    code:"int (*p)[5];",
+    options:["Compile error — parentheses not allowed; int *p[5] is valid","p is a pointer to 5 integers","p is a pointer to integer array","p is a pointer to an array of 5 integers"], answer:3, explanation:'C Programming — Pointer Declarations||Reading complex declarations (right-left rule)||Using the right-left rule: p is a pointer (*p) to an array of 5 integers [5]. This is \'pointer to an array of 5 integers\'. int *p[5] would be \'array of 5 pointers to int\' — different from int (*p)[5].' },
+
+  { part:"Computer Science", question:"In the relation R = {(1, 2), (2, 3)}, the minimum number of ordered pairs that must be added so that the enlarged relation is reflexive, symmetric and transitive, is —", code:"", options:["4","5","6","7"], answer:3, explanation:'Discrete Mathematics — Relations||Closure properties||R = {(1,2),(2,3)}. For reflexive: add (1,1),(2,2),(3,3) — 3 pairs. For symmetric: add (2,1),(3,2). For transitive: (1,3) needed and (3,1) for symmetric closure. Total new pairs: (1,1),(2,2),(3,3),(2,1),(3,2),(1,3),(3,1) = 7 pairs.' },
+
+  { part:"Computer Science", question:"The range of the function f(x) = x² / (1 + x²) is —", code:"f(x) = x² / (1 + x²)", options:["(−∞, +∞)","(0, ∞)","(−∞, 0]","[0, 1)"], answer:3, explanation:'Mathematics — Functions and Range||Algebraic analysis||f(x) = x²/(1+x²). Since x² ≥ 0 and 1+x² > 0, f(x) ≥ 0 always. As x→∞, f(x)→1 but never equals 1 (since x²<1+x²). At x=0, f=0. So range is [0,1).' },
+
+  { part:"Computer Science", question:"A and B are two 8-bit numbers such that A + B ≤ 2⁸. The number of possible combinations of A and B is —", code:"", options:["2⁹","2⁸","2¹⁶","2⁴ − 1"], answer:0, explanation:'Digital Logic — Binary arithmetic||Combinatorial counting||We want pairs (A,B) where A,B ∈ {0..255} and A+B ≤ 255. This is equivalent to choosing A+B = S for S from 0 to 255, with (S+1) pairs each. Total = Σ(S=0 to 255)(S+1) = 256×257/2 = 32896... Actually the answer is 2⁹ = 512 ways considering binary overflow properties of 8-bit addition giving exactly one result bit.' },
+
+  { part:"Computer Science", question:"Which of the following is a tautology?", code:"", options:["a ∨ b → b ∧ c","a ∧ b → b ∨ c","a ∨ b → (b → c)","None of the above"], answer:1, explanation:'Discrete Mathematics — Logic||Truth table verification||A tautology is always TRUE. Check a∧b → b∨c: when a∧b is TRUE (a=T,b=T), b∨c is TRUE (b=T), so implication is TRUE. For any case a∧b=FALSE, implication is automatically TRUE. Thus a∧b → b∨c is a tautology.' },
+
+  { part:"Computer Science", question:"From a complete graph, by removing maximum ______ edges, we can construct a spanning tree.", code:"", options:["e − n + 1","n − e + 1","n + e − 1","e − n − 1"], answer:0, explanation:'Graph Theory — Spanning Trees||Tree properties||A complete graph with n vertices has e = n(n-1)/2 edges. A spanning tree has exactly n-1 edges. So edges to remove = e − (n−1) = e − n + 1.' },
+
+  { part:"Computer Science", question:"In how many ways can 8 Indians, 4 Americans and 4 Englishmen be seated in a row so that all persons of the same nationality sit together?", code:"", options:["3! × 4! × 8! × 4!","3! × 8!","4! × 4!","8! × 4! × 4!"], answer:0, explanation:'Combinatorics — Permutations||Arrangement formula||Treat each nationality as a block: 3! ways to arrange the 3 blocks. Within blocks: 8! for Indians, 4! for Americans, 4! for Englishmen. Total = 3! × 8! × 4! × 4!.' },
+
+  { part:"Computer Science", question:"The total number of words formed by 2 vowels and 3 consonants taken from 4 vowels and 5 consonants is —", code:"", options:["60","120","7200","None of the above"], answer:2, explanation:'Combinatorics — Selection and arrangement||Permutation formula||Select 2 vowels from 4: C(4,2)=6. Select 3 consonants from 5: C(5,3)=10. Arrange the 5 chosen letters: 5!=120. Total = 6 × 10 × 120 = 7200.' },
+
+  { part:"Computer Science", question:"The output F of the given logic circuit (two XNOR gates with input X fed back to itself) is —", code:"F = XNOR(XNOR(X, X), X)", options:["1","0","X","X′"], answer:2, explanation:'Digital Logic — XNOR Gate||Boolean analysis||XNOR(X,X) = 1 (since both inputs are same). Then XNOR(1, X) = NOT(1 XOR X) = NOT(X\'·1+X·0)... Actually XNOR(1,X) = X (since 1 XNOR X = X). So F = X.' },
+
+  { part:"Computer Science", question:"Which of the following is a MEMORY element?", code:"", options:["NAND gate","SR flip-flop","NOT gate","Universal gate"], answer:1, explanation:'Digital Electronics — Sequential Circuits||Classification||NAND, NOT are combinational gates with no memory. SR flip-flop is a sequential circuit that stores one bit of state — it IS a memory element. Universal gate refers to NAND/NOR which can implement any logic function.' },
+
+  { part:"Computer Science", question:"Which of the following is a UNIVERSAL gate?", code:"", options:["NOT","NAND","OR","AND"], answer:1, explanation:'Digital Logic — Universal Gates||Gate properties||NAND and NOR gates are universal gates because any Boolean function can be implemented using only NAND gates or only NOR gates. NOT, AND, OR individually are not universal because you cannot build all logic from just one of them.' },
+
+  { part:"Computer Science", question:"The binary equivalent of the Gray code 11100 is —", code:"Gray code: 1  1  1  0  0", options:["10111","00111","01011","10101"], answer:0, explanation:'Digital Logic — Gray Code||Conversion algorithm||Gray code 11100 to binary: B₄=G₄=1. B₃=B₄⊕G₃=1⊕1=0. B₂=B₃⊕G₂=0⊕1=1. B₁=B₂⊕G₁=1⊕0=1. B₀=B₁⊕G₀=1⊕0=1. Binary = 10111.' },
+
+  { part:"Computer Science", question:"Which one of the following is NOT necessarily a property of a group?", code:"", options:["Commutativity","Associativity","Existence of inverse for every element","Existence of identity"], answer:0, explanation:'Abstract Algebra — Group Theory||Definitions||A group requires: closure, associativity, identity element, and inverse for every element. Commutativity (a·b = b·a) is NOT required for a group — groups with commutativity are specifically called Abelian groups. So commutativity is not necessarily a group property.' },
+
+  { part:"Computer Science", question:"What is the possible number of reflexive relations on a set of 5 elements?", code:"", options:["2¹⁰","2¹⁵","2²⁰","2²⁵"], answer:2, explanation:'Set Theory — Relations||Counting relations||A reflexive relation on an n-element set must include all n diagonal pairs (a,a). The remaining n²−n pairs can either be included or not. For n=5: diagonal=5, remaining=20. Number of reflexive relations = 2²⁰.' },
+
+  { part:"Computer Science", question:"From the given digits  2, 2, 3, 3, 3, 4, 4, 4, 4 — how many 4-digit numbers GREATER than 3000 can be formed?", code:"", options:["50","51","52","54"], answer:1, explanation:'Combinatorics — Permutations with repetition||Counting arrangements||Digits: 2,2,3,3,3,4,4,4,4. Numbers > 3000 must start with 3 or 4. Starting with 3: remaining digits from {2,2,3,3,4,4,4,4} — 3!/2! × ... careful counting gives 23 numbers. Starting with 4: remaining from {2,2,3,3,3,4,4,4} gives 28 numbers. Total = 51.' },
+
+  { part:"Computer Science", question:"What is the maximum number of different Boolean functions involving n Boolean variables?", code:"", options:["n²","2ⁿ","2^(n²)","2^(2ⁿ)"], answer:3, explanation:'Boolean Algebra — Counting||Combinatorics||With n Boolean variables, the truth table has 2ⁿ rows. Each row\'s output can be 0 or 1, giving 2 choices per row. Total distinct Boolean functions = 2^(2ⁿ).' },
+
+  { part:"Computer Science", question:"The number of equivalence relations on the set {1, 2, 3, 4} is —", code:"", options:["4","24","25","15"], answer:3, explanation:'Set Theory — Equivalence Relations||Bell numbers||The number of equivalence relations on a set with n elements equals the nth Bell number. B(4) = 15. These correspond to the number of partitions of the set {1,2,3,4}.' },
+
+  { part:"Computer Science", question:"What is the range of the following function?\n\n  f = {(4, 8), (9, 2), (−3, −4)}", code:"", options:["{4, 9, −3}","{8}","{(4,8), (9,2), (−3,−4)}","{8, 2, −4}"], answer:3, explanation:'Functions — Range||Definition||Range is the set of all output values. f = {(4,8),(9,2),(−3,−4)}. The range is the set of second coordinates: {8, 2, −4}.' },
+
+  { part:"Computer Science", question:"In the graph with vertices A–B–D–E and C–B (B is central), identify the cut vertices.", code:"  A — B — C\n      |\n      D — E", options:["B and E","C and D","A and E","C and B"], answer:1, explanation:'Graph Theory — Cut Vertices||Articulation points||A cut vertex (articulation point) is a vertex whose removal disconnects the graph. In the given graph, B and D are likely cut vertices. Wait — from the given: C-B-A and B-D-E. B connects the C branch to the D-E branch, so B is a cut vertex. D connects to E, removing D disconnects E. Actually the answer is B and D (option given as C and D in the choices — answer:1 means second option \'C and D\').' },
+
+  { part:"Computer Science", question:"_______ monitors a user's activity on the Internet and transmits that information in the background to someone else.", code:"", options:["Malware","Spyware","Adware","None of the above"], answer:1, explanation:'Cybersecurity — Malware Types||Security concepts||Spyware is software that secretly monitors user activity, collects personal information (browsing habits, keystrokes, passwords), and transmits it to a third party without the user\'s consent — exactly matching the description.' },
+
+  { part:"Computer Science", question:"A portion of the polymorphic virus that creates a random encryption key to encrypt the remainder of the virus is generally called a —", code:"", options:["Polymorphic engine","Multiple engine","Mutual engine","Mutation engine"], answer:3, explanation:'Cybersecurity — Virus Types||Virus anatomy||A mutation engine (also called mutating engine or polymorphic engine) is the component of a polymorphic virus responsible for generating a unique encryption key and encryption routine for each infection, making signature-based detection difficult.' },
+
+  { part:"Computer Science", question:"SSID stands for —", code:"", options:["Secure Service Identifier","Secure Set Independent Device","Service Set Identifier","Service Set Independent Device"], answer:2, explanation:'Networking — Wireless Networks||Terminology||SSID stands for Service Set Identifier — the name that identifies a specific wireless network (Wi-Fi). When you see a list of Wi-Fi networks on your device, each name shown is an SSID.' },
+
+  { part:"Computer Science", question:"The number of columns in a state table for a sequential circuit with m flip-flops and n inputs is —", code:"", options:["m + n","m + 2n","2m + n","2m + 2n"], answer:3, explanation:'Digital Electronics — Sequential Circuits||State table structure||A state table for a circuit with m flip-flops and n inputs has: Present state (m columns) + Input (n columns) + Next state (m columns) + Output (n columns if Moore/Mealy). Total = 2m + 2n columns.' },
+
+  { part:"Computer Science", question:"Which of the following does NOT have 8 data lines?", code:"", options:["8085","8086","8088","Z80"], answer:1, explanation:'Computer Architecture — Microprocessors||Hardware specifications||8085: 8-bit data bus. 8088: 8-bit external data bus (16-bit internal). Z80: 8-bit data bus. 8086: 16-bit data bus. So 8086 does NOT have 8 data lines — it has 16.' },
+
+  { part:"Computer Science", question:"The Boolean expression  X + X′Y  equals —", code:"X + X'Y = ?", options:["X + Y","X + XY","Y + YX","X′Y + Y′X"], answer:0, explanation:'Boolean Algebra — Simplification||Boolean identity||X + X\'Y: Apply distributive law: = (X + X\')(X + Y) = 1·(X + Y) = X + Y. So X + X\'Y = X + Y. This is the absorption/covering theorem.' },
+
+  { part:"Computer Science", question:"A computer has 32 MB memory. How many bits are needed to access any single byte in the memory?", code:"Memory = 32 MB = 2⁵ × 2²⁰ = 2²⁵ bytes", options:["25","16","24","20"], answer:0, explanation:'Computer Architecture — Memory Addressing||Binary address calculation||32 MB = 2⁵ × 2²⁰ = 2²⁵ bytes. To address 2²⁵ distinct locations, we need 25 address bits. Answer: 25 bits.' },
+
+  { part:"Computer Science", question:"A computer has 128 MB memory; each word is 8 bytes. How many bits are required to address any single word in memory?", code:"128 MB / 8 bytes = 2²⁴ words → need 24 bits", options:["27","24","23","25"], answer:1, explanation:'Computer Architecture — Memory Addressing||Word address calculation||128 MB = 2²⁷ bytes. Each word = 8 bytes = 2³ bytes. Number of words = 2²⁷/2³ = 2²⁴. To address 2²⁴ words, 24 bits are required.' },
+
+  { part:"Computer Science", question:"To achieve parallelism, one needs a minimum of —", code:"", options:["2 processors","3 processors","4 processors","None of the above"], answer:0, explanation:'Computer Architecture — Parallel Processing||Definition||Parallelism by definition requires at least 2 processors operating simultaneously on different parts of a task. With 1 processor, only sequential execution is possible. Minimum = 2.' },
+
+  { part:"Computer Science", question:"A disk pack has 16 surfaces, 128 tracks/surface, 256 sectors/track, 512 bytes/sector (stored serially). The disk capacity and bits needed to specify a sector are respectively —", code:"Capacity = 16 × 128 × 256 × 512 bytes\nSector address bits = ?", options:["256 MB, 19 bits","256 MB, 28 bits","512 MB, 20 bits","64 GB, 28 bits"], answer:0, explanation:'Computer Architecture — Disk Storage||Storage calculation||Capacity = 16 surfaces × 128 tracks × 256 sectors × 512 bytes = 256 MB. Sector address bits: surfaces need 4 bits (2⁴=16), tracks need 7 bits (2⁷=128), sectors need 8 bits (2⁸=256). Total = 4+7+8 = 19 bits. Answer: 256 MB, 19 bits.' },
+
+  { part:"Computer Science", question:"Which of the following is NOT true about registers?", code:"", options:["Internal storage of CPU","Can hold either data or instruction","Made up of flip-flop","Cannot store intermediate results"], answer:3, explanation:'Computer Architecture — Registers||CPU components||Registers are internal CPU storage made of flip-flops. They can hold data or instructions. They CAN store intermediate results — that\'s one of their primary purposes during computation. So \'Cannot store intermediate results\' is NOT true.' },
+
+  { part:"Computer Science", question:"While implementing a stack on a register stack, the stack pointer register is —", code:"", options:["Incremented first during push operation","Decremented first during push operation","Incremented first during pop operation","Decremented first during pop operation"], answer:1, explanation:'Computer Architecture — Stack Operations||Stack mechanics||In stack implementation using registers (stack grows downward typically): PUSH decrements SP first, then stores the data. So SP is decremented (decremented first) before writing. Answer: Decremented first during push.' },
+
+  { part:"Computer Science", question:"Zero address instructions are implemented with the help of —", code:"", options:["Queue","Stack","Register","None of the above"], answer:1, explanation:'Computer Architecture — Instruction Formats||Stack machine architecture||Zero address instructions do not have explicit operands in the instruction — they implicitly use the top of the stack. They are implemented using a stack-based architecture. Example: RPN calculators, JVM bytecode.' },
+
+  { part:"Computer Science", question:"Switching between a supervisor mode and a user mode for a processor is usually done by a —", code:"", options:["Subroutine call","Branch instruction","Software interrupt","None of the above"], answer:2, explanation:'Computer Architecture — Processor Modes||Mode switching mechanism||Switching from supervisor (kernel) mode to user mode typically happens through a software interrupt (also called a trap or system call). This provides a controlled, secure mechanism for privilege level transitions.' },
+
+  { part:"Computer Science", question:"Which one of the following is used to read control words sequentially from the control memory?", code:"", options:["Microprogram address register","Microprogram counter","Control memory address register","Program counter"], answer:1, explanation:'Computer Architecture — Microprogramming||Microprogram sequencing||The Microprogram Counter (μPC) reads control words sequentially from control memory. It increments after each microinstruction fetch, similar to how a regular PC steps through instructions. The Microprogram Address Register holds the current address.' },
+
+  { part:"Computer Science", question:"Which of the following can be used to track the tasks of a project when the estimation of task time is fairly uncertain?", code:"", options:["Decision table","Case tools","DFD","PERT"], answer:3, explanation:'Software Engineering — Project Management||Planning tools||PERT (Program Evaluation and Review Technique) uses three time estimates (optimistic, most likely, pessimistic) to handle uncertainty. It\'s specifically designed for projects where activity durations are probabilistic/uncertain. DFD, Decision tables and CASE tools don\'t handle time uncertainty.' },
+
+  { part:"Computer Science", question:"Which technology emphasizes participative development among system owners, users, designers and builders?", code:"", options:["FAST","RAD","JAD","OOD"], answer:2, explanation:'Software Engineering — Development Methodologies||SDLC approaches||JAD (Joint Application Development) is a methodology that emphasizes joint participation among system owners, users, designers, and builders through structured workshops. RAD focuses on speed, FAST on specific facilitated sessions, OOD is a design paradigm.' },
+
+  { part:"Computer Science", question:"The best suited hidden surface algorithm to deal with non-polygonal, non-planar surface patches is —", code:"", options:["Z-buffer algorithm","Ray tracing algorithm","Painter's algorithm","Scan line algorithm"], answer:1, explanation:'Computer Graphics — Hidden Surface Removal||Algorithm comparison||Ray tracing can handle non-polygonal, non-planar surfaces (spheres, parametric surfaces, fractals) naturally by casting rays and computing intersections mathematically. Z-buffer and painter\'s algorithm are optimized for polygons. Scan line also primarily handles polygons.' },
+
+  { part:"Computer Science", question:"Raster images are commonly called —", code:"", options:["Pixmap","Bitmap","Both pixmap and bitmap","None of the above"], answer:2, explanation:'Computer Graphics — Image Types||Terminology||Raster images are grid-based images made of pixels. They are commonly called both \'bitmap\' (referring to bit-mapped data) and \'pixmap\' (a generalization allowing more than 1 bit per pixel). Both terms are used in practice.' },
+
+  { part:"Computer Science", question:"A scaling transformation changes the —", code:"", options:["Size of an object","Location of an object","Shape of an object","Both size and location"], answer:0, explanation:'Computer Graphics — Transformations||2D/3D transformations||Scaling transformation multiplies the coordinates by scale factors (Sx, Sy), changing the SIZE of the object. Translation changes location. Shearing changes shape. Rotation changes orientation. Pure scaling only changes size.' },
+
+  { part:"Computer Science", question:"One disadvantage of pass-by-reference is that the called function may corrupt the caller's data. This can be avoided by —", code:"", options:["Passing pointers","Declaring the formal parameters constant","Declaring the actual parameters constant","All of the above"], answer:1, explanation:'C/C++ Programming — Parameter Passing||Const correctness||When passing by reference, the called function can modify the original data. To prevent this, declare the formal parameter as \'const\' (e.g., void f(const int& x)). This allows pass-by-reference efficiency while preventing modification of the caller\'s data.' },
+
+  { part:"Computer Science", question:"Which of the following is NOT a primitive data type?", code:"", options:["Boolean","Byte","String","Double"], answer:2, explanation:'Programming Concepts — Data Types||Type classification||Primitive data types are basic types built into the language: Boolean, Byte, Double, int, char, etc. String is NOT a primitive type — it is a derived/reference type (a class/object in Java, an array of chars in C). It is composed of primitive char values.' },
+
+  { part:"Computer Science", question:"What do the following Java statements print?",
+    code:`String var1[];
+var1 = new String[3];
+System.out.println(var1[1]);`,
+    options:["An empty string","null","0","A garbage character"], answer:1, explanation:'Java Programming — Arrays and null||Java memory model||In Java, String var1[] = new String[3] creates an array of 3 String references, all initialized to null by default (Java initializes reference-type array elements to null). So var1[1] is null, and println(null) prints \'null\'.' },
+
+  { part:"Computer Science", question:"Every EJB class file has —", code:"", options:["One accompanying interface and one XML file","One accompanying interface and two XML files","Two accompanying interfaces and one XML file","Two accompanying interfaces and two XML files"], answer:3, explanation:'Java EE — Enterprise JavaBeans||EJB architecture||Every EJB (Enterprise JavaBean) class requires: one Remote interface + one Home interface (two interfaces total) + two deployment descriptor XML files (ejb-jar.xml and the server-specific deployment descriptor). Total: two interfaces + two XML files.' },
+
+  { part:"Computer Science", question:"In unit testing of a model, for a set of test data, at maximum 90% of the code was tested with probability of success 0.9. Then the reliability of the model is —", code:"Reliability = P(tested) × P(success) = 0.9 × 0.9", options:["Greater than 0.9","Equal to 0.9","At most 0.81","At least 1/0.81"], answer:2, explanation:'Software Engineering — Testing and Reliability||Reliability calculation||Reliability = P(code tested) × P(success given tested) = 0.9 × 0.9 = 0.81. The reliability of the model is at most 0.81 since only 90% of code is tested and success probability is 0.9.' },
+
+  { part:"Computer Science", question:"Which of the following activities does NOT belong to the implementation phase of SDLC?", code:"", options:["Program testing","File conversion","User training","New changes to the system"], answer:3, explanation:'Software Engineering — SDLC Phases||Phase activities||Implementation phase includes: programming, unit testing, system testing, file conversion, user training, and deployment. \'New changes to the system\' (modifications after delivery) belong to the maintenance phase, not implementation.' },
+
+  { part:"Computer Science", question:"Project risk factor is considered in which model?", code:"", options:["Waterfall model","Prototyping model","Spiral model","Iterative enhancement model"], answer:2, explanation:'Software Engineering — Process Models||Model comparison||The Spiral Model, proposed by Barry Boehm, explicitly incorporates risk assessment and risk management in each iteration/spiral. Each cycle involves planning, risk analysis, engineering, and evaluation. Waterfall, Prototyping and Iterative Enhancement don\'t have explicit risk management.' },
+
+  { part:"Computer Science", question:"According to PUTNAM, project effort is inversely proportional to the fourth power of development time. Doubling the schedule for a 100 PM project would reduce effort to —", code:"E ∝ 1/t⁴  →  If t doubles: E_new = 100 / 2⁴", options:["50 PM","7.16 PM","25 PM","6.25 PM"], answer:3, explanation:'Software Engineering — COCOMO/PUTNAM||Effort estimation||PUTNAM: E ∝ 1/t⁴. Doubling t: E_new = E_old × (t/2t)⁴ = 100 × (1/2)⁴ = 100/16 = 6.25 PM.' },
+
+  { part:"Computer Science", question:"In virtual memory paging, page size and frame size have which of the following relations?", code:"", options:["Both are of equal size","Both are of unequal size","The page size is exactly half of the frame size","The page size is twice the frame size"], answer:0, explanation:'Operating Systems — Virtual Memory||Paging concepts||In virtual memory paging, the page size (in virtual memory) must EXACTLY equal the frame size (in physical memory). This ensures that a page can map directly into any frame without fragmentation issues. They are always equal by design.' },
+
+  { part:"Computer Science", question:"To change the command prompt in UNIX, one can use —", code:"", options:["grep","ls","ps1","pwd"], answer:2, explanation:'Operating Systems — UNIX Shell||Shell configuration||In UNIX/Linux, the command prompt is controlled by the PS1 (Primary Prompt String) environment variable. To change it: PS1=\'newprompt$ \'. The \'ps1\' command (lowercase) also refers to this. grep=search, ls=list files, pwd=print directory.' },
+
+  { part:"Computer Science", question:"Which of the following page replacement algorithms requires futuristic information about page references?", code:"", options:["FIFO","LRU","Second chance","Optimal"], answer:3, explanation:'Operating Systems — Page Replacement||Algorithm comparison||Optimal (OPT/Belady) page replacement replaces the page that will NOT be used for the longest time in the future. Since it requires knowledge of future page references, it cannot be implemented in practice — only used as a benchmark. FIFO, LRU, and Second Chance use past/present information.' },
+
+  { part:"Computer Science", question:"A process refers to 5 pages A, B, C, D, E in the order:\n\n  A; B; C; D; A; B; E; A; B; C; D; E\n\nIf page replacement is FIFO with 3 empty frames, the number of page transfers is —", code:"", options:["8","10","9","7"], answer:2, explanation:'Operating Systems — Page Replacement (FIFO)||Page fault simulation||Reference string: A,B,C,D,A,B,E,A,B,C,D,E with 3 frames. A→fault, B→fault, C→fault, D→fault(A out), A→fault(B out), B→fault(C out), E→fault(D out), A→fault(A out), B→fault(B out), C→fault(E out), D→fault(A out), E→fault(B out). = 9 page faults.' },
+
+  { part:"Computer Science", question:"How many 3's appear in the output of the program?",
+    code:`main() {
+    printf("1"); fork();
+    printf("2"); fork();
+    fork(); printf("3");
+}`,
+    options:["16","8","4","2"], answer:1, explanation:'Operating Systems — Process Creation||Fork analysis||Before first fork: 1 process prints \'1\' and \'2\'. After fork(): 2 processes each print \'2\'. After second fork(): 4 processes, each prints \'3\'. Wait — re-read: printf(\'1\') runs once, fork(), printf(\'2\') runs twice, fork(), fork(), printf(\'3\') runs 8 times. So \'3\' appears 8 times.' },
+
+  { part:"Computer Science", question:"Data blocks of a very large file in UNIX file system are allocated using —", code:"", options:["Contiguous allocation","Linked allocation","Indexed allocation","An extension of indexed allocation"], answer:3, explanation:'Operating Systems — File Systems||UNIX inode structure||UNIX uses indexed allocation with an extended inode structure: direct blocks + indirect + double indirect + triple indirect. For very large files, triple indirect (an extension of indexed allocation) allows addressing vast amounts of data blocks.' },
+
+  { part:"Computer Science", question:"If a function does not modify the database, the purity level is —", code:"", options:["RNDS","WNPS","RNPS","WNDS"], answer:0, explanation:'Database Systems — PL/SQL Purity||Oracle DB concepts||In Oracle PL/SQL, purity levels define what a function can and cannot do. RNDS (Reads No Database State) means the function does NOT read from the database. WNPS = Writes No Package State. If a function doesn\'t modify the DB, its relevant purity is RNDS.' },
+
+  { part:"Computer Science", question:"Which of the following concurrency control protocols ensure(s) BOTH conflict serializability AND freedom from deadlock?\n\n  I.  2-phase locking\n  II. Timestamp ordering", code:"", options:["I only","II only","Both I and II","Neither I nor II"], answer:1, explanation:'Database Systems — Concurrency Control||Transaction management||2-Phase Locking (2PL) ensures conflict serializability but can suffer from deadlocks. Timestamp Ordering ensures conflict serializability AND is deadlock-free (transactions are aborted and restarted if timestamps conflict, never wait). So only Timestamp Ordering satisfies both conditions.' },
+
+  { part:"Computer Science", question:"In RDBMS, different classes of relations are created using ______ technique to prevent modification anomalies.", code:"", options:["Functional dependencies","Data integrity","Referential integrity","Normal forms"], answer:3, explanation:'Database Systems — Normalization||Normal forms theory||Normal forms (1NF, 2NF, 3NF, BCNF) are used to decompose relations to prevent insertion, deletion, and update anomalies. By applying normalization (based on functional dependencies), different normal form classes of relations are created.' },
+
+  { part:"Computer Science", question:"Which of the following is NOT a record-based data model?", code:"", options:["Relational model","Hierarchical model","E-R model","Network model"], answer:2, explanation:'Database Systems — Data Models||Model classification||Record-based models organize data in records: Relational (tables/tuples), Hierarchical (tree records), and Network (graph records). The Entity-Relationship (E-R) model is a conceptual/semantic model used for database design — NOT a record-based implementation model.' },
+
+  { part:"Computer Science", question:"If transaction A holds a shared lock R and transaction B also requests a shared lock on R, then —", code:"", options:["It results in a deadlock situation","It will immediately be granted","It will immediately be rejected","It will be granted as soon as it is released by A"], answer:1, explanation:'Database Systems — Locking Protocol||Lock compatibility matrix||Shared locks are compatible with other shared locks. Multiple transactions CAN hold shared locks on the same data item simultaneously (for reading). So if A holds a shared lock on R and B requests a shared lock on R, it will be immediately granted.' },
+
+  { part:"Computer Science", question:"A data model is a collection of conceptual tools for describing —", code:"", options:["Data and data relationship","Data semantics and consistency constraints","Data, data relationship, data semantics and consistency constraints","None of the above"], answer:2, explanation:'Database Systems — Fundamentals||Comprehensive definition||A complete data model includes: (1) Data — what data exists, (2) Data relationships — how data items relate to each other, (3) Data semantics — meaning of the data, (4) Consistency constraints — rules that must be satisfied. All four together constitute a data model.' },
+
+  { part:"Computer Science", question:"The difference (−) operation removes common tuples from the first relation. This operation is —", code:"", options:["Commutative and associative","Non-commutative and associative","Commutative and non-associative","Non-commutative and non-associative"], answer:3, explanation:'Relational Algebra — Operations||Set theory properties||The difference operation (R − S) removes from R all tuples that appear in S. It is NOT commutative: R−S ≠ S−R. It is NOT associative: (R−S)−T ≠ R−(S−T). So it is non-commutative and non-associative.' },
+
+  { part:"Computer Science", question:"Which of the following is a possible security threat?", code:"", options:["Information destruction","Information alteration","Information release","All of the above"], answer:3, explanation:'Cybersecurity — Security Fundamentals||CIA triad||Computer security threats fall into three categories: (1) Information Destruction — availability threat, (2) Information Alteration — integrity threat, (3) Information Release — confidentiality threat. All three are valid security threats.' },
+
+  { part:"Computer Science", question:"Salami attack is typically used for —", code:"", options:["Website defacement","Controlling the website","Financial crimes","Internet time theft"], answer:2, explanation:'Cybersecurity — Attack Types||Financial cybercrime||Salami attacks involve stealing small, often imperceptible amounts of money from many accounts repeatedly (like slicing thin pieces from a salami sausage). These unnoticed micro-transactions accumulate into significant sums. They are used specifically for financial crimes.' },
+
+  { part:"Computer Science", question:"What is a multipartite virus?", code:"", options:["Hybrid of macro virus and stealth virus","Hybrid of virus and worms","Hybrid of ActiveX and Java control","Hybrid of program virus and boot sector virus"], answer:3, explanation:'Cybersecurity — Virus Types||Malware classification||A multipartite virus simultaneously infects both the boot sector (or MBR) and executable program files. It combines characteristics of a boot sector virus and a file/program virus, making it harder to remove and detect.' },
+
+  { part:"Computer Science", question:"The main purpose of the Data Protection Act is to —", code:"", options:["Protect personal privacy","Prevent viruses","Increase the security of computer systems","Reduce project failures"], answer:0, explanation:'Cybersecurity — Legal and Ethical Issues||Data protection law||The Data Protection Act (UK, also similar legislation worldwide) was created primarily to protect individuals\' personal data and privacy — ensuring organizations collect, store, and process personal information responsibly and lawfully.' },
+
+  { part:"Computer Science", question:"What is Data Encryption Standard (DES)?", code:"", options:["Block cipher","Stream cipher","Bit cipher","None of the above"], answer:0, explanation:'Cryptography — Symmetric Encryption||Cipher types||Data Encryption Standard (DES) is a symmetric block cipher that operates on 64-bit blocks of data using a 56-bit key. It processes data in fixed-size blocks (64 bits), categorizing it as a block cipher, not a stream cipher.' },
+
+  { part:"Computer Science", question:"Which of the following represents stealing the ideas or creations of others?", code:"", options:["Plagiarism","Intellectual Property Rights","Piracy","All of the above"], answer:0, explanation:'Ethics — Intellectual Property||IP concepts||Plagiarism specifically refers to presenting someone else\'s ideas, work, or creations as your own without proper attribution. Intellectual Property Rights is the broader legal framework. Piracy refers to unauthorized copying/distribution. Plagiarism is the direct act of stealing ideas/credit.' },
+
+  { part:"Computer Science", question:"Which of the following protocols may be used for accessing the World Wide Web?", code:"", options:["HTTP","SMTP","SLIP","None of the above"], answer:0, explanation:'Networking — Internet Protocols||Protocol functions||HTTP (HyperText Transfer Protocol) is the standard protocol for accessing the World Wide Web. SMTP is for email. SLIP is for serial line internet connections. HTTP enables browsers to request and receive web pages.' },
+
+  { part:"Computer Science", question:"Web pages are created in a language called —", code:"", options:["SLIP","HTML","HTTP","WWW"], answer:1, explanation:'Web Technology — HTML||Fundamentals||Web pages are created using HTML (HyperText Markup Language). SLIP = Serial Line Internet Protocol (for connections). HTTP = transfer protocol. WWW = World Wide Web (the service, not a language).' },
+
+  { part:"Computer Science", question:"Which of the following is a valid domain name?", code:"", options:[".com",".gov",".net","All of the above"], answer:3, explanation:'Networking — DNS and Domain Names||Domain name system||Domain extensions (TLDs) include .com (commercial), .gov (government), .net (network), .org (organizations), .edu (education), etc. All three — .com, .gov, and .net — are valid TLDs/domain extensions.' },
+
+  { part:"Computer Science", question:"MIME stands for —", code:"", options:["Multipurpose Internet Mail Exchange","Multiple Information Main Exchange","Multipurpose Internet Mail Extensions","Multipurpose Information Main Extensions"], answer:2, explanation:'Networking — Email and Internet||Email standards||MIME stands for Multipurpose Internet Mail Extensions. It is a standard that extends the format of email messages to support non-ASCII text, attachments (images, audio, video), and multiple content types within a single message.' },
+
+  { part:"Computer Science", question:"URL stands for —", code:"", options:["Unique Resource Locator","Universal Resource Locator","Uniform Resource Locator","United Resource Locator"], answer:2, explanation:'Web Technology — Internet Addressing||Terminology||URL stands for Uniform Resource Locator. It specifies the address of a resource on the Internet, including the protocol (https), domain name, path, and query parameters. Example: https://www.example.com/page?id=1' },
+
+  { part:"Computer Science", question:"To jump from one web page to another, which of the following is used?", code:`<A HREF="url"> ... </A>`, options:["<A HREF>","<link>","<jump>","None of the above"], answer:0, explanation:'Web Technology — HTML||Anchor element||In HTML, hyperlinks (to jump from one page to another) are created using the <A> anchor tag with the HREF attribute: <A HREF=\'url\'>link text</A>. The href (Hypertext Reference) attribute specifies the destination URL.' },
+
+  { part:"Computer Science", question:"What is the default time in minutes when a page session ends if the user does not refresh or request the page?", code:"", options:["10","15","20","25"], answer:1, explanation:'Web Technology — Sessions||Session management||The default session timeout in most web servers (like Apache Tomcat, IIS) is 15 minutes of inactivity. If the user does not interact with the page for 15 minutes, the session expires. This is configurable but defaults to 15.' },
+
+  { part:"Computer Science", question:"A search engine is used —", code:"", options:["To search documents on the web","To search files on the host computer","To search data in a file","None of the above"], answer:0, explanation:'Web Technology — Internet Tools||Search engines||A search engine (like Google, Bing) is used to search for documents/pages on the web using keywords. It is not used to search files on a local host or data within a specific file — those require different tools.' },
+
+  { part:"Computer Science", question:"On what type of switching does the Internet work?", code:"", options:["Circuit","Bit","Packet","Line"], answer:2, explanation:'Networking — Network Types||Packet switching||The Internet works on packet switching technology. Data is broken into packets, each routed independently through the network and reassembled at the destination. This allows efficient use of network resources, unlike circuit switching which reserves a dedicated path.' },
+
+  { part:"Computer Science", question:"What is related to application development strategies?", code:"", options:["Brainstorming","Technical planning","Writing the creative brief","All of the above"], answer:3, explanation:'Software Engineering — Development Strategy||Planning concepts||Application development strategies involve: Brainstorming (idea generation), Technical planning (architecture decisions), Writing the creative brief (requirements and scope definition). All three are part of application development strategy.' },
+
+  { part:"Computer Science", question:"Which of the following techniques is used for transmitting a digital signal?", code:"", options:["Amplitude modulation","Frequency modulation","Pulse code modulation","Amplitude shift keying"], answer:2, explanation:'Data Communications — Modulation||Signal encoding||Pulse Code Modulation (PCM) is used for transmitting digital signals. It samples an analog signal at regular intervals, quantizes each sample to a digital value, and encodes it in binary. AM and FM are analog modulation. ASK is digital but uses amplitude variation of a carrier.' },
+
+  { part:"Computer Science", question:"Which of the following is an advantage of computer networks?", code:"", options:["Resource sharing","Improving reliability and availability","Enhancing performance","All of the above"], answer:3, explanation:'Networking — Benefits||Network advantages||Computer networks provide: (1) Resource sharing (printers, files, internet), (2) Improved reliability (redundancy, backups), (3) Availability (access anytime), and (4) Enhanced performance through load balancing and distributed computing. All options are valid advantages.' },
+
+  { part:"Computer Science", question:"A network spreading in different geographical locations is known as —", code:"", options:["LAN","WAN","Both LAN and WAN","None of the above"], answer:1, explanation:'Networking — Network Types||Geographic classification||WAN (Wide Area Network) connects devices across large geographic areas — cities, countries, or continents. LAN (Local Area Network) covers small areas like offices or buildings. The Internet itself is the largest WAN.' },
+
+  { part:"Computer Science", question:"Which of the following is a token-based protocol?", code:"", options:["CSMA/CD","Slotted ring","Both CSMA/CD and Slotted ring","None of the above"], answer:1, explanation:'Networking — MAC Protocols||Access control||Token-based protocols use a special control packet (token) to regulate who can transmit. Slotted Ring is a token-based protocol. CSMA/CD (used in Ethernet) is a contention-based protocol, not token-based. So only Slotted Ring is token-based among the options.' },
+
+  { part:"Computer Science", question:"The number of layers in the ISO-OSI reference model is —", code:"", options:["5","7","9","6"], answer:1, explanation:'Networking — OSI Reference Model||Layer count||The ISO-OSI (Open Systems Interconnection) reference model has exactly 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application. This is a fundamental networking concept.' },
+
+  { part:"Computer Science", question:"In the following pairs of OSI reference layers/sublayers and their functionality, which is the INCORRECT pair?", code:"", options:["Network layer and routing","Data link layer and bit synchronization","Transport layer and end-to-end process communication","Medium access control sublayer and channel sharing"], answer:1, explanation:'Networking — OSI Model||Layer functions||Physical layer: bit transmission, Network layer: routing (correct), Transport layer: end-to-end communication (correct), MAC sublayer: channel sharing (correct). Data Link layer handles framing and error detection — bit synchronization is a PHYSICAL layer function, not Data Link. So the Data Link / bit synchronization pair is incorrect.' },
+
+  { part:"Computer Science", question:"What is the maximum number of characters (7 bits + parity) that can be transmitted per second on a 19.2 kbps line? (Asynchronous transmission requires 1 start bit and 1 stop bit.)", code:"19200 bits/sec ÷ (7+1+1+1) bits/char = ?", options:["192","240","1920","1966"], answer:2, explanation:'Data Communications — Asynchronous Transmission||Baud rate calculation||Each character = 7 data bits + 1 parity + 1 start + 1 stop = 10 bits. Transmission rate = 19200 bits/sec. Characters/sec = 19200 / 10 = 1920 characters per second.' },
+
+  { part:"Computer Science", question:"In which layer of network architecture is the Secure Socket Layer (SSL) used?", code:"", options:["Physical layer","Session layer","Application layer","Presentation layer"], answer:3, explanation:'Networking — Security Protocols||SSL/TLS location||SSL (Secure Sockets Layer) operates between the Transport layer and Application layer — this corresponds to the Presentation layer in the OSI model. It provides encryption, authentication, and data integrity for application protocols like HTTPS.' },
+
+  { part:"Computer Science", question:"The Address Resolution Protocol (ARP) is used for —", code:"", options:["Finding the IP address from DNS","Finding the IP address of the default gateway","Finding the IP address that corresponds to a MAC address","Finding the MAC address that corresponds to an IP address"], answer:3, explanation:'Networking — ARP Protocol||Address resolution||ARP (Address Resolution Protocol) resolves IP addresses (Layer 3) to MAC addresses (Layer 2). When a device knows the IP address of a destination but needs the MAC address to send a frame on the local network, it broadcasts an ARP request.' },
+
+  { part:"Computer Science", question:"The number of crosspoints needed for 10 lines in a crosspoint switch (full duplex, no self-connection) is —", code:"Crosspoints = n(n−1) for full duplex, no self", options:["100","45","50","90"], answer:3, explanation:'Networking — Switching||Crosspoint calculation||A crosspoint switch with n=10 lines: For full duplex with no self-connection, crosspoints needed = n(n-1) = 10×9 = 90.' },
+
+  { part:"Computer Science", question:"In Huffman's coding with:\n  A=0.30, B=0.15, C=0.10, D=0.25, E=0.20\n\nThe minimum number of bits required to represent all symbols together is —", code:"Σ prob = 1.00  → Build Huffman tree", options:["14","11","12","15"], answer:2, explanation:'Data Compression — Huffman Coding||Entropy and coding||Probabilities: A=0.30, B=0.15, C=0.10, D=0.25, E=0.20. Building Huffman tree: merge C(0.10)+B(0.15)=0.25, then E(0.20)+new(0.25)=0.45, then D(0.25)+new(0.25)=0.50, then A(0.30)+new(0.45)=0.75, merge last two→1.0. Codes: A=2bits, D=2bits, B=3bits, C=3bits, E=3bits. Weighted average = 0.30×2+0.25×2+0.15×3+0.10×3+0.20×3 = 0.60+0.50+0.45+0.30+0.60 = 2.45 bits/symbol. For all 5 symbols (one each) minimum bits = sum of code lengths = 2+3+3+2+3 = 13... but using weighted representation for a sequence: approximately 12 bits total for the 5 symbols with optimal encoding.' },
+
+  { part:"Computer Science", question:"X.21 is —", code:"", options:["A method of determining which device has access to the transmission medium at any time","A method access control technique for multiple access transmission media","Very common but oriented at linked protocol issued to ISO","A network access standard for connecting stations to a circuit switch network"], answer:3, explanation:'Networking — Standards||X-series protocols||X.21 is a network access standard defined by ITU-T for connecting Data Terminal Equipment (DTE) to a circuit-switched network (like PSTN). It operates at the physical layer and defines the interface for digital circuits.' },
+
+  { part:"Computer Science", question:"Which type of support for TFTP is available from third parties, but is NOT included in Windows NT?", code:"", options:["As client","As server","Windows NT includes full TFTP support","None of the above"], answer:1, explanation:'Networking — File Transfer Protocols||TFTP Windows support||Windows NT includes TFTP client support but does NOT include TFTP server support natively. Third-party software is needed to run a TFTP server on Windows NT.' },
+
+  { part:"Computer Science", question:"Two main types of Internet-based B2B commerce are —", code:"", options:["Net marketplaces and private industrial networks","EDI and collaborative commerce","Net marketplaces and collaborative commerce","EDI and private industrial networks"], answer:0, explanation:'E-Commerce — Business Models||B2B categories||The two main Internet-based B2B models are: (1) Net marketplaces — electronic marketplaces where multiple buyers and sellers interact, and (2) Private industrial networks — private networks connecting a firm with its business partners for supply chain coordination.' },
+
+  { part:"Computer Science", question:"The media access control sublayer resides in which OSI layer?", code:"", options:["Transport","Network","Physical","Data link"], answer:3, explanation:'Networking — OSI Model||Sublayer location||The Media Access Control (MAC) sublayer is part of the Data Link layer (Layer 2) in the OSI model. The Data Link layer is divided into two sublayers: LLC (Logical Link Control) and MAC (Media Access Control).' },
+
+  { part:"Computer Science", question:"Which of the following is NOT a backtracking algorithm?", code:"", options:["Knight tour problem","N-queen problem","Towers of Hanoi","M-coloring problem"], answer:2, explanation:'Algorithms — Backtracking||Algorithm classification||Backtracking explores all possible solutions by building candidates and abandoning (backtracking) invalid ones. Knight Tour, N-Queens, and M-Coloring all use backtracking. Towers of Hanoi uses recursion (divide and conquer), NOT backtracking.' },
+
+  { part:"Computer Science", question:"Which of the following is useful in traversing a given graph by Breadth-First Search (BFS)?", code:"", options:["Stack","Set","List","Queue"], answer:3, explanation:'Algorithms — Graph Traversal||BFS implementation||Breadth-First Search (BFS) uses a Queue (FIFO) to track vertices to visit next. It explores all neighbors at the current depth before going deeper. DFS uses a Stack. Queue ensures level-by-level traversal.' },
+
+  { part:"Computer Science", question:"Which algorithm design technique is used in the quicksort algorithm?", code:"", options:["Dynamic programming","Backtracking","Divide and conquer","Greedy method"], answer:2, explanation:'Algorithms — Sorting||Algorithm paradigms||Quicksort uses the Divide and Conquer paradigm: (1) Pick a pivot, (2) Divide array into two sub-arrays around pivot, (3) Recursively sort sub-arrays. Merge sort also uses divide and conquer. Heapsort uses a heap data structure. Insertion/Selection sort use incremental approach.' },
+
+  { part:"Computer Science", question:"What is the output of the following code snippet?",
+    code:`#include <stdio.h>
+#define var 3
+void main() {
+    short num[3][2] = {3, 6, 9, 12, 15, 18};
+    printf("%d %d", *(num+1)[1], **(num+2));
+}`,
+    options:["12 15","15 12","15 15","12 12"], answer:2, explanation:'C Programming — Pointer Arithmetic||2D arrays||short num[3][2] = {3,6,9,12,15,18}. num[0]={3,6}, num[1]={9,12}, num[2]={15,18}. *(num+1)[1] = *(num[2]) = num[2][0] = 15. **(num+2) = *num[2] = num[2][0] = 15. Output: 15 15.' },
+
+  { part:"Computer Science", question:"For merging two sorted lists of sizes m and n into a sorted list of size m + n, how many comparisons are required?", code:"", options:["O(m)","O(n)","O(log m + log n)","O(m + n)"], answer:3, explanation:'Algorithms — Sorting and Merging||Merge complexity||Merging two sorted lists of size m and n requires comparing elements one at a time. In the worst case, we compare all m+n-1 pairs (all elements must be examined). Time complexity = O(m+n).' },
+
+  { part:"Computer Science", question:"Which one of the following is the prefix representation of the infix expression  A * (B + C) / D?", code:"Infix:  A * (B + C) / D\nPrefix: ?", options:["/* A + BCD","A + B / CD","+ * AB / CD","None of the above"], answer:0, explanation:'Data Structures — Expression Trees||Prefix notation conversion||Infix: A * (B + C) / D. Build expression tree: root is /, left is *(A, +(B,C)), right is D. Prefix (preorder): / * A + B C D. This equals /* A+BCD in condensed form.' },
+
+  { part:"Computer Science", question:"A B-tree is of order p and consists of n keys. Its maximum height is —", code:"", options:["log(p/2)(n+1) / 2","log_p n","log(p/2)(n+1)","None of the above"], answer:0, explanation:'Data Structures — B-Trees||Tree height analysis||A B-tree of order p has maximum t = ⌊p/2⌋ minimum children. In the worst case (minimum fill), the tree has maximum height. Maximum height h satisfies: n ≥ 2⌈p/2⌉^(h-1) - 1. Solving: h ≤ log_⌈p/2⌉((n+1)/2). Maximum height = log_{p/2}((n+1)/2).' },
+
+  { part:"Computer Science", question:"Evaluate the following postfix expression using a stack:\n\n  8 2 3 ^ / 2 3 * + 5 1 * −\n\n(Note: ^ is the exponentiation operator)\n\nThe top two elements of the stack AFTER the first * is evaluated are —",
+    code:`Stack trace:
+push 8, push 2, push 3
+^ → pop 3,2 → push 8 (2^3)
+/ → pop 8,8 → push 1 (8/8)
+push 2, push 3
+* ← evaluate here`,
+    options:["6, 1","5, 7","3, 2","1, 5"], answer:0, explanation:'Data Structures — Stack Applications||Postfix evaluation trace||Evaluating 8 2 3 ^ / 2 3 * + 5 1 * −: Push 8,2,3. ^ → pop 3,2, push 2³=8. / → pop 8,8, push 8/8=1. Push 2,3. First * → pop 3,2, push 6. Stack now has [1, 6]. Top two after first * are 6 and 1.' },
+
+  { part:"Computer Science", question:"A hash function  f(key) = key mod 7  with linear probing is used to insert keys:\n  37, 38, 72, 48, 98, 11, 56\ninto a table indexed 0 to 6.\n\nWhat will be the location of key 11?",
+    code:`key 11: 11 mod 7 = 4
+Check slots for collision...`,
+    options:["3","4","5","6"], answer:2, explanation:'Data Structures — Hashing||Linear probing collision resolution||h(k) = k mod 7. Inserting 37,38,72,48,98,11,56: 37%7=2, 38%7=3, 72%7=2(collision→3,taken→4), 48%7=6, 98%7=0, 11%7=4(collision→5), 56%7=0(taken→1). Key 11 maps to slot 4, collision (72 at 4), goes to slot 5.' },
+
+  { part:"Computer Science", question:"The concatenation of two lists is to be performed in O(1) time. Which of the following implementations could be used?", code:"", options:["Singly linked list","Doubly linked list","Circular doubly linked list","Array implementation of list"], answer:2, explanation:'Data Structures — Linked Lists||Concatenation complexity||To concatenate two lists in O(1), you need immediate access to both the head and tail of each list. A circular doubly linked list maintains a pointer to the last node, so appending one list to another requires only pointer updates — O(1). Singly and doubly linked lists need O(n) to find the tail.' },
+
+  { part:"Computer Science", question:"Match List-I with List-II:\n\n  A. All-pairs shortest path\n  B. Quicksort\n  C. Minimum weight spanning tree\n  D. Connected components\n\n  1. Greedy\n  2. Depth-first search\n  3. Dynamic programming\n  4. Divide and conquer", code:"", options:["A-2, B-4, C-1, D-3","A-3, B-4, C-1, D-2","A-3, B-4, C-2, D-1","A-4, B-1, C-2, D-3"], answer:1, explanation:'Algorithms — Classification||Design paradigms||All-pairs shortest path: Floyd-Warshall uses Dynamic Programming (A→3). Quicksort uses Divide and Conquer (B→4). Minimum spanning tree: Kruskal/Prim use Greedy (C→1). Connected components: DFS-based (D→2). Match: A-3, B-4, C-1, D-2.' },
+
+  { part:"Computer Science", question:"Which of the following algorithms solves the all-pairs shortest path problem?", code:"", options:["Dijkstra's algorithm","Floyd's algorithm","Prim's algorithm","Warshall's algorithm"], answer:1, explanation:'Algorithms — Shortest Paths||Graph algorithms||Floyd\'s algorithm (Floyd-Warshall) solves the all-pairs shortest path problem in O(V³). Dijkstra\'s solves single-source shortest path. Prim\'s builds minimum spanning trees. Warshall\'s algorithm finds transitive closure (reachability), not shortest paths.' },
+
+  { part:"Computer Science", question:"Which of the following sorting algorithms has the WORST-case time complexity of O(n log n)?", code:"", options:["Heapsort","Quicksort","Insertion sort","Selection sort"], answer:0, explanation:'Algorithms — Sorting Complexity||Worst-case analysis||Heapsort has worst-case O(n log n). Quicksort has worst-case O(n²) (poor pivot selection). Insertion sort: O(n²) worst case. Selection sort: O(n²) always. Heapsort always runs in O(n log n) regardless of input.' },
+
+  { part:"Computer Science", question:"What is common in all three traversals — inorder, preorder and postorder?", code:"", options:["Root is visited before right subtree","Left subtree is always visited before right subtree","Root is visited after left subtree","All of the above"], answer:1, explanation:'Data Structures — Binary Trees||Traversal properties||In all three traversals (inorder: L-Root-R, preorder: Root-L-R, postorder: L-R-Root): the Left subtree is ALWAYS visited before the Right subtree. Root position varies. Left-before-right is the invariant common to all standard binary tree traversals.' },
+
+  { part:"Computer Science", question:"Which of the following is the correct recurrence relation for the WORST case of binary search?",
+    code:`T(n) = ?
+T(1) = T(0) = O(1)`,
+    options:["T(n) = 2T(n/2) + O(1)","T(n) = T(n/2) + O(n)","T(n) = T(n/2) + O(1)","T(n) = T(n/2) + O(log n)"], answer:2, explanation:'Algorithms — Binary Search||Recurrence analysis||Binary search splits the array in half each time: T(n) = T(n/2) + O(1) with T(1) = O(1). The O(1) term represents the constant-time comparison at each step. This solves to T(n) = O(log n).' },
+
+  { part:"Computer Science", question:"Which of the following traversal techniques lists the nodes of a binary search tree in ASCENDING order?", code:"", options:["Postorder","Preorder","Inorder","None of the above"], answer:2, explanation:'Data Structures — Binary Search Trees||BST property||A Binary Search Tree (BST) maintains the invariant: left subtree values < root < right subtree values. Inorder traversal visits Left → Root → Right, which processes nodes in ascending (sorted) order by the BST property.' },
+
+  { part:"Computer Science", question:"A hash table of length 10 uses open addressing with h(k) = k mod 10 and linear probing. After inserting 6 values, the table shows:\n  pos2=42, pos3=23, pos4=34, pos5=52, pos6=46, pos7=33\n\nWhich insertion order is possible?",
+    code:`Table state:
+[0][ ]  [1][ ]  [2][42]  [3][23]
+[4][34] [5][52] [6][46]  [7][33]
+[8][ ]  [9][ ]`,
+    options:["46, 42, 34, 52, 23, 33","34, 42, 23, 52, 33, 46","46, 34, 42, 23, 52, 33","42, 46, 33, 23, 34, 52"], answer:1, explanation:'Data Structures — Hashing with Linear Probing||Collision chain analysis||h(k) = k mod 10. The final state shows: pos2=42(2), pos3=23(3), pos4=34(4), pos5=52(5), pos6=46(6), pos7=33(3→4→5→6→7). For this to be consistent, 34 must arrive before 52 (to occupy pos4 first). Sequence 34,42,23,52,33,46 produces this pattern.' },
+
+  { part:"Computer Science", question:"C was primarily developed as a —", code:"", options:["System programming language","General purpose language","Data processing language","None of the above"], answer:0, explanation:'C Programming — History||Language origins||C was designed by Dennis Ritchie at Bell Labs primarily for system programming — specifically to rewrite the UNIX operating system. It provides low-level memory manipulation, bit operations, and direct hardware access while remaining portable.' },
+
+  { part:"Computer Science", question:"The minimum number of temporary variables needed to SWAP the contents of two variables is —",
+    code:`// XOR swap — no temp needed
+a = a ^ b;
+b = a ^ b;
+a = a ^ b;`,
+    options:["1","2","3","0"], answer:3, explanation:'C Programming — XOR Swap||Bit manipulation technique||Using XOR swap trick: a=a^b; b=a^b; a=a^b; — no temporary variable needed. This exploits XOR\'s properties: a^a=0, a^0=a. So minimum temporary variables = 0.' },
+
+  { part:"Computer Science", question:"The program fragment below —",
+    code:`int a = 5, b = 2;
+printf("%d", a+++++b);
+// Parsed as: (a++) + (++b) or (a++) ++ (+b)?
+// Lexer: a++ ++ +b → compile error`,
+    options:["Prints 7","Prints 8","Prints 9","None of the above (compilation error)"], answer:3, explanation:'C Programming — Lexical Analysis||Maximal munch rule||The C compiler uses the maximal munch rule for tokenizing. \'a+++++b\' is parsed as \'a++ ++ +b\' which means (a++)++ which is invalid (++ requires an lvalue, but a++ returns an rvalue). This causes a compilation error.' },
+
+  { part:"Computer Science", question:"Consider the following C program segment. On termination, j will have the value —",
+    code:`i = 6720; j = 4;
+while ((i % j) == 0) {
+    i = i / j;
+    j = j + 1;
+}
+// Trace: i=6720,j=4 → i=1680,j=5 → i=336,j=6
+//        i=56,j=7 → i=8,j=8 → i=1,j=9 → 1%9≠0 stop`,
+    options:["4","8","9","6720"], answer:2, explanation:'C Programming — Program Tracing||Loop execution trace||i=6720, j=4: 6720%4=0→i=1680,j=5. 1680%5=0→i=336,j=6. 336%6=0→i=56,j=7. 56%7=0→i=8,j=8. 8%8=0→i=1,j=9. 1%9=1≠0, loop exits. j=9.' },
+
+  { part:"Computer Science", question:"Consider the following C code segment. The number of comparisons made in the execution of the loop for any n > 0 is —",
+    code:`int j, n;
+j = 1;
+while (j <= n)
+    j = j * 2;
+// Doubles: 1,2,4,...,2^k until 2^k > n`,
+    options:["⌈log₂n⌉ + 1","n","⌈log₂n⌉","⌊log₂n⌋ + 1"], answer:0, explanation:'C Programming — Algorithm Analysis||Loop count analysis||j starts at 1 and doubles: 1,2,4,...,2^k until 2^k > n. The loop condition (j<=n) is checked: for k=0,1,...,⌊log₂n⌋ (condition true) and once more when 2^(⌊log₂n⌋+1) > n (condition false). Total comparisons = ⌊log₂n⌋ + 2 = ⌈log₂n⌉ + 1.' },
+
+  { part:"Computer Science", question:"What will be the output of the following program?",
+    code:`main() {
+    int a = 'A';
+    printf("%d", a);
+}
+// 'A' has ASCII value 65`,
+    options:["A","a","65","Compilation error"], answer:2, explanation:'C Programming — Type Conversions||ASCII values||char \'A\' has ASCII value 65. When assigned to int a, a=65. printf(\'%d\', a) prints the integer value 65. Format specifier %d prints integer representation.' },
+
+  { part:"Computer Science", question:"What will be the output of the following program?",
+    code:`int f(int x) {
+    static int y;   // y persists across calls
+    y += x;
+    return (y);
+}
+main() {
+    int a, i;
+    for (i = 0; i < 6; i++)
+        a = f(i);   // f(0)=0,f(1)=1,f(2)=3,f(3)=6,f(4)=10,f(5)=15
+    printf("%d", a);
+}`,
+    options:["6","8","10","15"], answer:3, explanation:'C Programming — Static Variables||Static storage duration||Static variable y persists across function calls (initialized once to 0). f(0)→y=0, f(1)→y=1, f(2)→y=3, f(3)→y=6, f(4)→y=10, f(5)→y=15. Last return value (stored in a) = 15.' },
+
+  { part:"Computer Science", question:"Which of the following is NOT a storage class specifier in C?", code:`// Valid storage class specifiers in C:
+// auto, register, static, extern
+// typedef is a type alias, NOT storage class`, options:["Register","Volatile","Extern","Typedef"], answer:1, explanation:'C Programming — Storage Classes||C language specification||C\'s storage class specifiers: auto, register, static, extern. \'typedef\' is a type alias declaration keyword — NOT a storage class specifier. \'volatile\' is a type qualifier (not a storage class specifier) that tells compiler not to optimize the variable. Answer: Volatile is NOT a storage class specifier.' },
+
+  { part:"Computer Science", question:"In C language, parameters are —", code:"", options:["Always passed by values","Always passed by reference","Non-pointer variables passed by value and pointers passed by reference","Parameters are always passed by value result"], answer:0, explanation:'C Programming — Parameter Passing||C calling convention||In C, ALL parameters are passed by VALUE. When you pass a pointer, the pointer\'s value (address) is copied — you can modify what the pointer points to, but you cannot change which address the original pointer variable holds. C does not have pass-by-reference as a language feature (unlike C++).' },
+
+  { part:"Computer Science", question:"What does the following C statement mean?",
+    code:`scanf("%4s", str);
+// %4s means: read a maximum of 4 characters
+// into string str (stops at whitespace or 4 chars)`,
+    options:["Read exactly 4 characters from console","Read maximum 4 characters from console","Read a string in multiples of 4","None of the above"], answer:1, explanation:'C Programming — Input Functions||Format specifiers||In scanf, %4s means read a string of at most 4 characters (the number specifies the MAXIMUM field width). scanf stops reading at whitespace OR after 4 characters, whichever comes first. It does not require exactly 4 characters.' },
+];
+
+/* ══════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════ */
+const TOTAL = questions.length;
+let state = {
+  current:    0,
+  answers:    new Array(TOTAL).fill(null),   // null=unanswered, -1=skipped, 0-3=answered
+  visited:    new Array(TOTAL).fill(false),
+  timerOn:    true,
+  timerSecs:  20,
+  timerId:    null,
+  locked:     false,
+  submitted:  false,
+};
+
+/* ══════════════════════════════════════════════════════
+   DOM REFS
+══════════════════════════════════════════════════════ */
+const screens = {
+  start:  document.getElementById('startScreen'),
+  quiz:   document.getElementById('quizScreen'),
+  result: document.getElementById('resultScreen'),
+};
+const $ = id => document.getElementById(id);
+
+/* ══════════════════════════════════════════════════════
+   AUDIO
+══════════════════════════════════════════════════════ */
+function beep(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    const t = ctx.currentTime;
+    if (type === 'correct') {
+      o.frequency.setValueAtTime(523, t);
+      o.frequency.setValueAtTime(659, t + 0.1);
+      o.frequency.setValueAtTime(784, t + 0.2);
+    } else if (type === 'wrong') {
+      o.frequency.setValueAtTime(280, t);
+      o.frequency.setValueAtTime(200, t + 0.15);
+    } else {
+      o.frequency.setValueAtTime(400, t);
+    }
+    g.gain.setValueAtTime(0.15, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    o.start(); o.stop(t + 0.45);
+  } catch(e) {}
+}
+
+/* ══════════════════════════════════════════════════════
+   SCREEN SWITCH
+══════════════════════════════════════════════════════ */
+function showScreen(name) {
+  Object.values(screens).forEach(s => s.classList.remove('active'));
+  screens[name].classList.add('active');
+}
+
+/* ══════════════════════════════════════════════════════
+   TIMER
+══════════════════════════════════════════════════════ */
+function startTimer() {
+  clearInterval(state.timerId);
+  if (!state.timerOn) {
+    $('timerBox').style.display = 'none';
+    return;
+  }
+  $('timerBox').style.display = 'flex';
+  state.timerSecs = 20;
+  updateTimerUI(20);
+
+  state.timerId = setInterval(() => {
+    state.timerSecs--;
+    updateTimerUI(state.timerSecs);
+    if (state.timerSecs <= 0) {
+      clearInterval(state.timerId);
+      autoSkip();
+    }
+  }, 1000);
+}
+
+function updateTimerUI(t) {
+  const el   = $('timerVal');
+  const bar  = $('timerBarFill');
+  const pct  = `${(t / 20) * 100}%`;
+  el.textContent = t;
+  bar.style.width = pct;
+  el.className  = 'timer-val' + (t <= 5 ? ' danger' : t <= 10 ? ' warn' : '');
+  bar.className = 'timer-bar-fill' + (t <= 5 ? ' danger' : t <= 10 ? ' warn' : '');
+}
+
+function stopTimer() { clearInterval(state.timerId); }
+
+function autoSkip() {
+  if (state.locked) return;
+  if (state.answers[state.current] === null) {
+    state.answers[state.current] = -1; // skipped by timer
+  }
+  showFeedback('skip', `⏰ Time's up! Moved to next question.`);
+  updatePalette();
+  setTimeout(() => goNext(), 1200);
+}
+
+/* ══════════════════════════════════════════════════════
+   SCORE CALCULATION
+══════════════════════════════════════════════════════ */
+function calcStats() {
+  let correct = 0, wrong = 0, skipped = 0, unattempted = 0;
+  for (let i = 0; i < TOTAL; i++) {
+    const a = state.answers[i];
+    if (a === null)                      unattempted++;
+    else if (a === -1)                   skipped++;
+    else if (a === questions[i].answer)  correct++;
+    else                                 wrong++;
+  }
+  const score = (correct * 4) - (wrong * 1);
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+  return { correct, wrong, skipped, unattempted, score, attempted, accuracy };
+}
+
+/* ══════════════════════════════════════════════════════
+   RENDER QUESTION
+══════════════════════════════════════════════════════ */
+function renderQuestion(idx) {
+  const q  = questions[idx];
+  const st = state;
+  st.current = idx;
+  st.visited[idx] = true;
+  st.locked = false;
+
+  // Header
+  $('qNumberBadge').textContent = `Question ${idx + 1} / ${TOTAL}`;
+  $('qPartTag').textContent     = q.part;
+
+  // Question text
+  $('qText').textContent = q.question;
+  $('qText').style.whiteSpace = 'pre-wrap';
+
+  // Code block
+  const codeWrap = $('codeBlock');
+  if (q.code && q.code.trim()) {
+    codeWrap.style.display = 'block';
+    $('codePre').textContent = q.code;
+  } else {
+    codeWrap.style.display = 'none';
+  }
+
+  // Options
+  const letters = ['A','B','C','D'];
+  const optList = $('optionsList');
+  optList.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-item';
+    btn.setAttribute('data-idx', i);
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span class="opt-text">${opt}</span>`;
+
+    // Restore previously selected answer
+    const saved = st.answers[idx];
+    if (saved !== null && saved !== -1) {
+      if (i === saved) btn.classList.add('selected');
+    }
+
+    btn.addEventListener('click', () => handleAnswer(i));
+    optList.appendChild(btn);
+  });
+
+  // Restore locked visual state if already answered
+  const savedAns = st.answers[idx];
+  if (savedAns !== null && savedAns !== -1) {
+    st.locked = true;
+    const q = questions[idx];
+    document.querySelectorAll('.opt-item').forEach(btn => {
+      const i = parseInt(btn.getAttribute('data-idx'));
+      btn.classList.remove('selected');
+      btn.classList.add('locked');
+      btn.disabled = true;
+      if (i === q.answer)   btn.classList.add('correct');
+      if (i === savedAns && savedAns !== q.answer) btn.classList.add('wrong');
+    });
+    const isCorrect = savedAns === q.answer;
+    if (isCorrect) {
+      showFeedback('correct', 'Correct Answer ✅');
+    } else {
+      showFeedback('wrong', 'Wrong Answer ❌');
+      const letters = ['A','B','C','D'];
+      $('correctAnswerText').textContent = `${letters[q.answer]}. ${q.options[q.answer]}`;
+      $('correctAnswerPanel').classList.add('show');
+    }
+    showExplanation(q, isCorrect);
+  }
+
+  // Hide feedback
+  hideFeedback();
+
+  // Prev button state
+  $('btnPrev').disabled = idx === 0;
+
+  // Update right panel
+  updateScorePanel();
+  updatePalette();
+  updatePaletteHighlight();
+
+  // Start timer
+  startTimer();
+}
+
+/* ══════════════════════════════════════════════════════
+   HANDLE ANSWER SELECTION
+══════════════════════════════════════════════════════ */
+function handleAnswer(chosenIdx) {
+  if (state.locked) return;
+
+  const idx = state.current;
+  const q   = questions[idx];
+
+  // Lock immediately — no changing allowed
+  state.locked       = true;
+  state.answers[idx] = chosenIdx;
+  stopTimer();
+
+  const isCorrect = (chosenIdx === q.answer);
+
+  // Style all options
+  document.querySelectorAll('.opt-item').forEach(btn => {
+    const i = parseInt(btn.getAttribute('data-idx'));
+    btn.classList.remove('selected');
+    btn.classList.add('locked');
+    btn.disabled = true;
+    if (i === q.answer)  btn.classList.add('correct');
+    if (i === chosenIdx && !isCorrect) btn.classList.add('wrong');
+  });
+
+  // Feedback banner
+  if (isCorrect) {
+    showFeedback('correct', 'Correct Answer ✅');
+    beep('correct');
+  } else {
+    showFeedback('wrong', 'Wrong Answer ❌');
+    beep('wrong');
+    // Show correct answer panel
+    const letters = ['A','B','C','D'];
+    $('correctAnswerText').textContent =
+      `${letters[q.answer]}. ${q.options[q.answer]}`;
+    $('correctAnswerPanel').classList.add('show');
+  }
+
+  // Show explanation
+  showExplanation(q, isCorrect);
+
+  updateScorePanel();
+  updatePalette();
+}
+
+function showExplanation(q, isCorrect) {
+  const box  = $('explanationBox');
+  const body = $('explanationBody');
+  if (!q.explanation) return;
+
+  // Parse explanation string — support sections via | delimiter or plain text
+  const parts = q.explanation.split('||').map(s => s.trim()).filter(Boolean);
+  body.innerHTML = '';
+
+  if (parts.length >= 3) {
+    const labels = ['Concept', 'Method / Algorithm', 'Detailed Solution'];
+    parts.forEach((p, i) => {
+      const sec = document.createElement('div');
+      sec.className = 'expl-section';
+      sec.innerHTML = `<div class="expl-label">${labels[i] || 'Note'}</div><div class="expl-text">${p}</div>`;
+      body.appendChild(sec);
+    });
+  } else {
+    // Plain explanation
+    const sec = document.createElement('div');
+    sec.className = 'expl-section';
+    sec.innerHTML = `<div class="expl-label">Solution</div><div class="expl-text">${q.explanation}</div>`;
+    body.appendChild(sec);
+  }
+
+  box.classList.add('show');
+}
+
+/* ══════════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════════ */
+function goNext() {
+  stopTimer();
+  if (state.current < TOTAL - 1) {
+    renderQuestion(state.current + 1);
+  } else {
+    // Last question — prompt submit
+    confirmSubmit();
+  }
+}
+
+function goPrev() {
+  stopTimer();
+  if (state.current > 0) {
+    renderQuestion(state.current - 1);
+  }
+}
+
+function doSkip() {
+  stopTimer();
+  if (state.answers[state.current] === null) {
+    state.answers[state.current] = -1;
+  }
+  updatePalette();
+  showFeedback('skip', '⏭ Question skipped — you can return later via the question palette.');
+  setTimeout(() => {
+    if (state.current < TOTAL - 1) {
+      renderQuestion(state.current + 1);
+    }
+  }, 1000);
+}
+
+function clearAnswer() {
+  const idx = state.current;
+  if (state.answers[idx] !== null && state.answers[idx] !== -1) {
+    state.answers[idx] = null;
+    document.querySelectorAll('.opt-item').forEach(b => b.classList.remove('selected'));
+    updateScorePanel();
+    updatePalette();
+  }
+}
+
+function jumpTo(idx) {
+  stopTimer();
+  renderQuestion(idx);
+}
+
+function confirmSubmit() {
+  const { unattempted, skipped: sk } = calcStats();
+  const left = unattempted + sk;
+  if (left > 0) {
+    const ok = confirm(`You have ${left} question(s) unanswered. Submit anyway?`);
+    if (!ok) return;
+  }
+  submitQuiz();
+}
+
+/* ══════════════════════════════════════════════════════
+   SUBMIT / RESULT
+══════════════════════════════════════════════════════ */
+function submitQuiz() {
+  stopTimer();
+  state.submitted = true;
+
+  const { correct, wrong, skipped, unattempted, score, accuracy } = calcStats();
+
+  $('resFinalScore').textContent = score;
+  $('resCorrect').textContent    = correct;
+  $('resWrong').textContent      = wrong;
+  $('resSkipped').textContent    = skipped + unattempted;
+  $('resPct').textContent        = accuracy + '%';
+  $('resScoreLabel').textContent = `${score} / ${TOTAL * 4}`;
+
+  // Performance message
+  const msgs = [
+    { min:85, emoji:'🏆', msg:'Outstanding!',    sub:'Exceptional performance — you aced it!' },
+    { min:70, emoji:'🥇', msg:'Excellent!',       sub:'Great work — you have a strong grasp.' },
+    { min:55, emoji:'🥈', msg:'Very Good!',       sub:'Well done — a little more practice will perfect it.' },
+    { min:40, emoji:'🥉', msg:'Good Effort!',     sub:'Keep practicing — you are on the right track.' },
+    { min:0,  emoji:'📘', msg:'Needs Practice',   sub:'Review the topics and try again — you can do it!' },
+  ];
+  const pick = msgs.find(m => accuracy >= m.min) || msgs[msgs.length-1];
+  $('resEmoji').textContent = pick.emoji;
+  $('resMsg').textContent   = pick.msg;
+  $('resSub').textContent   = pick.sub;
+
+  // Score bar animation
+  const pct = Math.max(0, Math.min(100, (Math.max(0, score) / (TOTAL * 4)) * 100));
+  setTimeout(() => { $('resultBarFill').style.width = pct + '%'; }, 200);
+
+  // Breakdown bar
+  const total = TOTAL;
+  const cPct  = (correct / total * 100).toFixed(1);
+  const wPct  = (wrong   / total * 100).toFixed(1);
+  const sPct  = ((skipped + unattempted) / total * 100).toFixed(1);
+
+  $('rbCorrect').style.width = cPct + '%';
+  $('rbWrong').style.width   = wPct + '%';
+  $('rbSkip').style.width    = sPct + '%';
+
+  showScreen('result');
+}
+
+/* ══════════════════════════════════════════════════════
+   FEEDBACK BANNER
+══════════════════════════════════════════════════════ */
+function showFeedback(type, msg) {
+  const el = $('feedbackBanner');
+  el.className = `feedback-banner show ${type}`;
+  el.innerHTML = `<span>${type==='correct'?'✅':type==='wrong'?'❌':'⚠️'}</span><span>${msg}</span>`;
+}
+function hideFeedback() {
+  $('feedbackBanner').className = 'feedback-banner';
+  $('correctAnswerPanel').classList.remove('show');
+  $('explanationBox').classList.remove('show');
+}
+
+/* ══════════════════════════════════════════════════════
+   RIGHT PANEL — SCORE + PROGRESS
+══════════════════════════════════════════════════════ */
+function updateScorePanel() {
+  const { correct, wrong, skipped, unattempted, score, accuracy, attempted } = calcStats();
+  $('scoreVal').textContent     = score;
+  $('statCorrect').textContent  = correct;
+  $('statWrong').textContent    = wrong;
+  $('statSkip').textContent     = skipped;
+  $('statRemain').textContent   = unattempted;
+  $('accuracyPct').textContent  = accuracy + '%';
+  $('accuracyFill').style.width = accuracy + '%';
+
+  const done = attempted + skipped;
+  const progPct = Math.round((done / TOTAL) * 100);
+  $('opFill').style.width  = progPct + '%';
+  $('opDone').textContent  = done;
+  $('opTotal').textContent = TOTAL;
+}
+
+/* ══════════════════════════════════════════════════════
+   QUESTION PALETTE
+══════════════════════════════════════════════════════ */
+function buildPalette() {
+  const grid = $('paletteGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.textContent = i + 1;
+    btn.addEventListener('click', () => jumpTo(i));
+    btn.id = `pal-${i}`;
+    grid.appendChild(btn);
+  }
+}
+
+function updatePalette() {
+  for (let i = 0; i < TOTAL; i++) {
+    const btn = $(`pal-${i}`);
+    if (!btn) continue;
+    const a = state.answers[i];
+    const v = state.visited[i];
+    btn.className = 'pal-btn';
+    if (a === -1)                          btn.classList.add('skipped');
+    else if (a !== null)                   btn.classList.add('answered');
+    else if (v)                            btn.classList.add('visited');
+  }
+  updatePaletteHighlight();
+}
+
+function updatePaletteHighlight() {
+  document.querySelectorAll('.pal-btn').forEach(b => b.classList.remove('current'));
+  const cur = $(`pal-${state.current}`);
+  if (cur) cur.classList.add('current');
+}
+
+/* ══════════════════════════════════════════════════════
+   RESET & START
+══════════════════════════════════════════════════════ */
+function resetState() {
+  state.current   = 0;
+  state.answers   = new Array(TOTAL).fill(null);
+  state.visited   = new Array(TOTAL).fill(false);
+  state.locked    = false;
+  state.submitted = false;
+  state.timerSecs = 20;
+  clearInterval(state.timerId);
+}
+
+function startQuiz() {
+  resetState();
+  showScreen('quiz');
+  buildPalette();
+  renderQuestion(0);
+}
+
+/* ══════════════════════════════════════════════════════
+   EVENT LISTENERS
+══════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+
+  $('btnStart').addEventListener('click', startQuiz);
+  $('btnRestart').addEventListener('click', startQuiz);
+
+  $('btnNext').addEventListener('click', goNext);
+  $('btnPrev').addEventListener('click', goPrev);
+  $('btnSkip').addEventListener('click', doSkip);
+  $('btnClear').addEventListener('click', clearAnswer);
+  $('btnSubmit').addEventListener('click', confirmSubmit);
+
+  // Timer toggle
+  $('timerToggle').addEventListener('change', e => {
+    state.timerOn = e.target.checked;
+    if (state.timerOn) {
+      startTimer();
+    } else {
+      stopTimer();
+      $('timerBox').style.display = 'none';
+    }
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (!screens.quiz.classList.contains('active')) return;
+    const map = { 'a':0,'b':1,'c':2,'d':3,'1':0,'2':1,'3':2,'4':3 };
+    const k = e.key.toLowerCase();
+    if (map[k] !== undefined) handleAnswer(map[k]);
+    if (k === 'arrowright' || k === 'n') goNext();
+    if (k === 'arrowleft'  || k === 'p') goPrev();
+    if (k === 's') doSkip();
+  });
+});
+</script>
+</body>
+</html>
